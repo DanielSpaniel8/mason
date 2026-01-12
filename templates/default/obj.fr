@@ -1,0 +1,15 @@
+# usage: [name;ident;x_pos;y_pos;z_pos;rot;scale]
+# add an object instance with the provided details
+
+Object{
+    TemplateName : '$1',
+    Identifier : '$2',
+    Position{
+        X : $3,
+        Y : $4,
+    }
+    Depth : $5,
+    Rotation : $6,
+    Scaling : $7,
+    Hidden : 0,
+}

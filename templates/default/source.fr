@@ -1,0 +1,42 @@
+# usage: [filename]
+# import the content of a file
+# you can use wildcards in filepaths
+# add a semicolon to the end of the filepath if you want a comment before the file content
+
+```
+import os
+from lib import util
+import config
+path = args[1]
+if path == "":
+    return ""
+
+expanded_paths = util.expand_wildcards(path, root=os.path.join(config.working_dir, "source"))
+if "*" in path and expanded_paths == [path]:
+    return ""
+add_comment = False
+comment = ""
+content = ""
+
+if len(args) == 3:
+    add_comment = True
+
+if len(expanded_paths) > 1:
+    content = "\n-- $source wildcard " + path + "\n"
+
+for expanded_path in expanded_paths:
+    comment = "\n-- $source " + expanded_path + "\n"
+    try:
+        with open(expanded_path, "r") as file:
+            file_content = file.read()
+    except FileNotFoundError:
+        print("$source:  file not found: "+ expanded_path)
+        return ""
+    if add_comment:
+        file_content = comment + file_content
+    content += file_content + "\n"
+
+return content
+```
+
+

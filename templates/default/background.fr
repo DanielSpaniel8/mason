@@ -1,0 +1,21 @@
+# usage: [filename]
+# add a background image object
+
+Object{
+    Identifier : 'Background',
+    Component{
+        ClassName : 'Background',
+        Identifier : 1,
+        BackgroundComponent{
+            TextureName : '$1',
+        }
+    }
+    Position{
+        X : 0
+        Y : 0
+    }
+    Depth : 0
+    Rotation : 0.0,
+    Scaling : 1.0,
+    Hidden : 0,
+}

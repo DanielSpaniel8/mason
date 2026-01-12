@@ -1,0 +1,353 @@
+Name 'button'
+
+Program{
+    String
+$
+$source[lib/button.lua;]
+$end
+    Bytes @comp
+}
+
+Template{
+    Object{
+        Identifier 'button_menu'
+        OnLoad{
+            String
+$
+local self = ...
+while self.child_complete == nil do
+    Program.Wait(0.01)
+end
+while not self.close do
+    Program.Wait(0.01)
+    local screen_origin, ex, ey = EdgeTest.Test(self.menu_depth)
+    local origin = screen_origin
+    if self.static then
+        origin = self:position() - Vector3.New(ex / 2, -(ey / 2))
+    end
+    for _, button_obj in pairs(self.buttons) do
+        button_obj:setHidden(false)
+        if type(button_obj.offset) == "table" then
+            button_obj:setPosition(
+                origin + Vector3.New(
+                    ex * button_obj.offset[1],
+                    -(ey * button_obj.offset[2])
+                )
+            )
+        else
+            if self.static then
+                button_obj:setPosition(
+                    self:position() + Vector3.New(
+                        button_obj.offset:x(),
+                        button_obj.offset:y(),
+                        self.menu_depth
+                    )
+                )
+            else
+                button_obj:setPosition(
+                    origin
+                    + Vector3.New(ex/2, -ey/2)
+                    + Vector3.New(
+                        button_obj.offset:x(),
+                        -button_obj.offset:y(),
+                        self.menu_depth
+                    )
+                )
+            end
+        end
+    end
+    if self == nil then
+        Program.Wait(2)
+        Game.ShowNotification("oh no, i died!")
+    end
+end
+for _, button in pairs(self.buttons) do
+    if button ~= nil then
+        button.close = true
+        button:destroy()
+    end
+end
+self.complete = true
+$end
+            Bytes @comp
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier 'dot_button'
+        Component{
+            ClassName 'Model'
+            Identifier 001
+            ModelComponent{
+                Name 'swbutton'
+                YRotation 0.0
+                EmissionFactor 0.0
+                XRotation 0.0
+                ShatterColor{
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{
+            ClassName 'Touchable'
+            Identifier 002
+            TouchableComponent{
+                TouchRadius 25
+                OnTouch{
+                    String
+$
+local self = ...
+local parent = self.parent
+self.ready = true
+if self.func then
+    if (not parent.persist) or (self.closer) then
+        parent.close = true
+    end
+    if self.args ~= nil then
+        self.func(unpack(self.args))
+        parent.child_complete = true
+    else
+        self.func()
+        parent.child_complete = true
+    end
+elseif self.closer then
+    parent.close = true
+end
+$end
+                    Bytes @comp
+                }
+            }
+        }
+        Component{
+            ClassName 'TransformController'
+            Identifier 004
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : -40.0
+            Y : 0.0
+            Width : 80.0
+            Height : 34.0
+        }
+        Hidden : 0
+    }
+    Scaling : 0.5
+}
+
+
+Template{
+    Object{
+        Identifier 'bubble_button'
+        OnLoad{
+            String
+$
+local self = ...
+Program.Wait(0.05)
+self.ready = true
+while not TextBubble.IsTextFinished(self) do Program.Wait(0.05) end
+local parent = self.parent
+if self.func then
+    if (not parent.persist) or (self.closer) then
+        parent.close = true
+    end
+    if self.args ~= nil then
+        self.func(unpack(self.args))
+        parent.child_complete = true
+    else
+        self.func()
+        parent.child_complete = true
+    end
+elseif self.closer then
+    parent.close = true
+end
+$end
+            Bytes @compile
+        }
+        Component{
+            ClassName 'TransformController'
+            Identifier 004
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : -40.0
+            Y : 0.0
+            Width : 80.0
+            Height : 34.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+
+Template{
+    Object{
+        Identifier 'ot_button'
+        Component{
+            ClassName 'OverlayText'
+            Identifier 1
+            OverlayTextComponent{
+                Text ''
+            }
+        }
+        Component{
+            ClassName 'Touchable'
+            Identifier 2
+            TouchableComponent{
+                TouchRadius 25
+                OnTouch{
+                    Name ''
+                    String
+$
+local self = ...
+local parent = self.parent
+self.ready = true
+if self.func then
+    if (not parent.persist) or (self.closer) then
+        parent.close = true
+    end
+    if self.args ~= nil then
+        self.func(unpack(self.args))
+        parent.child_complete = true
+    else
+        self.func()
+        parent.child_complete = true
+    end
+elseif self.closer then
+    parent.close = true
+end
+$end
+                    Bytes @compile
+                }
+            }
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier 'ot_line'
+        OnLoad{
+            String
+$
+local self = ...
+while self.text == nil do
+    Program.Wait(0.01)
+end
+self.ready = true
+self.chars = {}
+local text = self.text
+for i = 1, #text do
+    local char = Scene.CreateObject("ot_char", "char")
+    OverlayText.SetText(char, string.sub(text, i, i))
+    Touchable.SetTouchRadius(char, 10)
+    char.parent = self
+    self.chars[#self.chars + 1] = char
+end
+while not self.close do
+    Program.Wait(0.01)
+    local pos = self:position()
+    for i, char in pairs(self.chars) do
+        char:setPosition(pos + Vector3.New(10*i))
+    end
+end
+for _, char in pairs(self.chars) do
+    char.close = true
+    Program.Wait(0.001)
+end
+local parent = self.parent
+if self.func then
+    if (not parent.persist) or (self.closer) then
+        parent.close = true
+    end
+    if self.args ~= nil then
+        self.func(unpack(self.args))
+        parent.child_complete = true
+    else
+        self.func()
+        parent.child_complete = true
+    end
+elseif self.closer then
+    parent.close = true
+end
+self:destroy()
+$end
+            Bytes @compile
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier 'ot_char'
+        Component{
+            ClassName 'OverlayText'
+            Identifier 1
+            OverlayTextComponent{
+                Text ''
+            }
+        }
+        Component{
+            ClassName 'Touchable'
+            Identifier 2
+            TouchableComponent{
+                OnTouch{
+                    String
+$
+local self = ...
+local parent = self.parent
+if parent ~= nil then
+    parent.close = true
+end
+$end
+                    Bytes @compile
+                }
+                TouchRadius 10
+            }
+        }
+        OnLoad{
+            String
+$
+local self = ...
+while not self.close do
+    Program.Wait(0.01)
+end
+self:destroy()
+$end
+            Bytes @compile
+        }
+    }
+    Scaling 1
+}

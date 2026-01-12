@@ -1,0 +1,437 @@
+Template{
+    Object{
+        Identifier : 'mason_boss1_part1'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'boss1_woodform'
+                YRotation : 1.5707963705062866
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Component{
+            ClassName : 'KeyframeAnimation'
+            Identifier : 103
+            KeyframeAnimationComponent{
+                ModelId : 101
+                Name : 'boss1_woodform_walk'
+                Repeating : 1
+                SpeedMultiplier : 1.0
+                Running : 1
+            }
+        }
+        Component{
+            ClassName : 'KeyframeAnimation'
+            Identifier : 104
+            KeyframeAnimationComponent{
+                ModelId : 101
+                Name : 'woodform_attack'
+                Repeating : 0
+                SpeedMultiplier : 1.7999999523162842
+                Running : 1
+            }
+        }
+        Component{
+            ClassName : 'MonsterEntity'
+            Identifier : 105
+            EntityComponent{
+                FacingDirection : 18446744073709551615
+                PhysicsEnabled : 1
+            }
+            MonsterEntityComponent{
+                OnKill{
+                    String : $
+
+local self = ...;
+
+local phase2Boss = Scene.Find("boss_phase2");
+
+phase2Boss:setPosition(self:position());
+
+Program.Wait(0.1);
+
+Game.Flash();
+phase2Boss:setHidden(false);
+
+-- Jump away
+Program.Wait(0.1);
+EntityController.PerformAction(phase2Boss, 138);
+
+                    $end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\n\x01\x00\x00local self = ...;\r\n\r\nlocal phase2Boss = Scene.Find("boss_phase2");\r\n\r\nphase2Boss:setPosition(self:position());\r\n\r\nProgram.Wait(0.1);\r\n\r\nGame.Flash();\r\nphase2Boss:setHidden(false);\r\n\r\n-- Jump away\r\nProgram.Wait(0.1);\r\nEntityController.PerformAction(phase2Boss, 138);\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x06\x1d\x00\x00\x00%\x00\x00\x01E\x00\x00\x00F@\xc0\x00\x81\x80\x00\x00\\\x80\x00\x01\x8b\xc0\xc0\x00\x0b\x01A\x00\x1c\x01\x00\x01\x9c@\x00\x00\x85@\x01\x00\x86\x80A\x01\xc1\xc0\x01\x00\x9c@\x00\x01\x85\x00\x02\x00\x86@B\x01\x9c@\x80\x00\x8b\x80\xc2\x00\x02\x01\x00\x00\x9c@\x80\x01\x85@\x01\x00\x86\x80A\x01\xc1\xc0\x01\x00\x9c@\x00\x01\x85\xc0\x02\x00\x86\x00C\x01\xc0\x00\x80\x00\x01A\x03\x00\x9c@\x80\x01\x1e\x00\x80\x00\x0e\x00\x00\x00\x04\x06\x00\x00\x00Scene\x00\x04\x05\x00\x00\x00Find\x00\x04\x0c\x00\x00\x00boss_phase2\x00\x04\x0c\x00\x00\x00setPosition\x00\x04\t\x00\x00\x00position\x00\x04\x08\x00\x00\x00Program\x00\x04\x05\x00\x00\x00Wait\x00\x03\x9a\x99\x99\x99\x99\x99\xb9?\x04\x05\x00\x00\x00Game\x00\x04\x06\x00\x00\x00Flash\x00\x04\n\x00\x00\x00setHidden\x00\x04\x11\x00\x00\x00EntityController\x00\x04\x0e\x00\x00\x00PerformAction\x00\x03\x00\x00\x00\x00\x00@a@\x00\x00\x00\x00\x1d\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\n\x00\x00\x00\n\x00\x00\x00\n\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\x0e\x00\x00\x00\x0e\x00\x00\x00\x0e\x00\x00\x00\x0e\x00\x00\x00\x0e\x00\x00\x00\x0e\x00\x00\x00\x02\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x1c\x00\x00\x00\x0b\x00\x00\x00phase2Boss\x00\x05\x00\x00\x00\x1c\x00\x00\x00\x00\x00\x00\x00'
+                }
+                OnHurt{
+                    String : $
+local self = ...;
+
+EntityController.SetMoveDirection(self, 
+    -DirectionToTargetFromPosition(EntityController.Target(self):position(), self:position()));
+                    $end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\x9c\x00\x00\x00local self = ...;\r\n\r\nEntityController.SetMoveDirection(self, \r\n\t-DirectionToTargetFromPosition(EntityController.Target(self):position(), self:position()));\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x07\x11\x00\x00\x00%\x00\x00\x01E\x00\x00\x00F@\xc0\x00\x80\x00\x00\x00\xc5\x80\x00\x00\x05\x01\x00\x00\x06\xc1@\x02@\x01\x00\x00\x1c\x81\x00\x01\x0b\x01A\x02\x1c\x81\x00\x01K\x01A\x00\\\x01\x00\x01\xdc\x80\x00\x00\xd2\x00\x80\x01\\@\x80\x01\x1e\x00\x80\x00\x05\x00\x00\x00\x04\x11\x00\x00\x00EntityController\x00\x04\x11\x00\x00\x00SetMoveDirection\x00\x04\x1e\x00\x00\x00DirectionToTargetFromPosition\x00\x04\x07\x00\x00\x00Target\x00\x04\t\x00\x00\x00position\x00\x00\x00\x00\x00\x11\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x01\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00'
+                }
+                GivesExperience : 1
+                DefaultDeathAnimation : 1
+            }
+        }
+        Component{
+            ClassName : 'EntityController'
+            Identifier : 106
+            EntityControllerComponent{
+                EntityId : 105
+                AnimationControllerId : 107
+                DefaultMoveAnimationId : 103
+                RoamAreaId : 0
+                DefaultMoveSpeed : 100.0
+                DefaultAcceleration : 800.0
+                TargetingDistance : 500.0
+                MovementBehavior : 4
+            }
+        }
+        Component{
+            ClassName : 'AnimationController'
+            Identifier : 107
+            AnimationControllerComponent{
+                ModelId : 101
+                DefaultAnimationId : 0
+                SelfUpdate : 0
+            }
+        }
+        Component{
+            ClassName : 'Damage'
+            Identifier : 108
+            DamageComponent{
+                MinDamage : 1
+                DamageType : 0
+                SpecialDamageType : 0
+                PhysicalDamageFactor : 1.0
+                MagicDamageFactor : 0.0
+                IgnoreTargetImmunity : 0
+                CanBeBlocked : 1
+            }
+        }
+        Component{
+            ClassName : 'Health'
+            Identifier : 109
+            HealthComponent{
+                MaxHealth : 10
+                HEALTH_TYPE : 0
+                BarOffset{
+                    X : 0.0
+                    Y : 100.0
+                }
+            }
+        }
+        Component{
+            ClassName : 'EntityAction'
+            Identifier : 110
+            Label : 'swing'
+            EntityActionComponent{
+                OnActivate{
+                    String : $
+
+local self = ...;
+
+local attackAnimation = 104;
+local attack1Shape = 113;
+
+EntityController.SetMoveSpeed(self, 0);
+KeyframeAnimation.SetCurrentTime(self, attackAnimation, 0.0);
+
+local timeToAttack = KeyframeAnimation.TimeToFrame(self, attackAnimation, 18.5);
+local endAttack = KeyframeAnimation.TimeToFrame(self, attackAnimation, 26);
+
+AnimationController.BlendToAnimation(self, attackAnimation);
+
+Program.Wait(timeToAttack);
+
+EntityController.StartSwing(self, 128, endAttack-timeToAttack);
+Program.Print( "nydde");
+EntityController.StartSwing(self, 133, endAttack-timeToAttack);
+Program.Wait(0.1);
+Camera.Rumble();
+Program.Wait(0.25);
+Camera.Rumble();
+
+Program.Wait(KeyframeAnimation.TimeToCompletion(self, attackAnimation));
+
+EntityController.SetMoveSpeed(self, EntityController.DefaultMoveSpeed(self));
+
+
+
+                    $end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00C\x03\x00\x00local self = ...;\r\n\r\nlocal attackAnimation = 104;\r\nlocal attack1Shape = 113;\r\n\r\nEntityController.SetMoveSpeed(self, 0);\r\nKeyframeAnimation.SetCurrentTime(self, attackAnimation, 0.0);\r\n\r\nlocal timeToAttack = KeyframeAnimation.TimeToFrame(self, attackAnimation, 18.5);\r\nlocal endAttack = KeyframeAnimation.TimeToFrame(self, attackAnimation, 26);\r\n\r\nAnimationController.BlendToAnimation(self, attackAnimation);\r\n\r\nProgram.Wait(timeToAttack);\r\n\r\nEntityController.StartSwing(self, 128, endAttack-timeToAttack);\r\nProgram.Print( "nydde");\r\nEntityController.StartSwing(self, 133, endAttack-timeToAttack);\r\nProgram.Wait(0.1);\r\nCamera.Rumble();\r\nProgram.Wait(0.25);\r\nCamera.Rumble();\r\n\r\nProgram.Wait(KeyframeAnimation.TimeToCompletion(self, attackAnimation));\r\n\r\nEntityController.SetMoveSpeed(self, EntityController.DefaultMoveSpeed(self));\r\n\r\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\tR\x00\x00\x00%\x00\x00\x01A\x00\x00\x00\x81@\x00\x00\xc5\x80\x00\x00\xc6\xc0\xc0\x01\x00\x01\x00\x00A\x01\x01\x00\xdc@\x80\x01\xc5@\x01\x00\xc6\x80\xc1\x01\x00\x01\x00\x00@\x01\x80\x00\x81\x01\x01\x00\xdc@\x00\x02\xc5@\x01\x00\xc6\xc0\xc1\x01\x00\x01\x00\x00@\x01\x80\x00\x81\x01\x02\x00\xdc\x80\x00\x02\x05A\x01\x00\x06\xc1A\x02@\x01\x00\x00\x80\x01\x80\x00\xc1A\x02\x00\x1c\x81\x00\x02E\x81\x02\x00F\xc1\xc2\x02\x80\x01\x00\x00\xc0\x01\x80\x00\\A\x80\x01E\x01\x03\x00FA\xc3\x02\x80\x01\x80\x01\\A\x00\x01E\x81\x00\x00F\x81\xc3\x02\x80\x01\x00\x00\xc1\xc1\x03\x00\r\xc2\x00\x02\\A\x00\x02E\x01\x03\x00F\x01\xc4\x02\x81A\x04\x00\\A\x00\x01E\x81\x00\x00F\x81\xc3\x02\x80\x01\x00\x00\xc1\x81\x04\x00\r\xc2\x00\x02\\A\x00\x02E\x01\x03\x00FA\xc3\x02\x81\xc1\x04\x00\\A\x00\x01E\x01\x05\x00FA\xc5\x02\\A\x80\x00E\x01\x03\x00FA\xc3\x02\x81\x81\x05\x00\\A\x00\x01E\x01\x05\x00FA\xc5\x02\\A\x80\x00E\x01\x03\x00FA\xc3\x02\x85A\x01\x00\x86\xc1E\x03\xc0\x01\x00\x00\x00\x02\x80\x00\x9c\x01\x80\x01\\A\x00\x00E\x81\x00\x00F\xc1\xc0\x02\x80\x01\x00\x00\xc5\x81\x00\x00\xc6\x01\xc6\x03\x00\x02\x00\x00\xdc\x01\x00\x01\\A\x00\x00\x1e\x00\x80\x00\x19\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00Z@\x03\x00\x00\x00\x00\x00@\\@\x04\x11\x00\x00\x00EntityController\x00\x04\r\x00\x00\x00SetMoveSpeed\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x04\x12\x00\x00\x00KeyframeAnimation\x00\x04\x0f\x00\x00\x00SetCurrentTime\x00\x04\x0c\x00\x00\x00TimeToFrame\x00\x03\x00\x00\x00\x00\x00\x802@\x03\x00\x00\x00\x00\x00\x00:@\x04\x14\x00\x00\x00AnimationController\x00\x04\x11\x00\x00\x00BlendToAnimation\x00\x04\x08\x00\x00\x00Program\x00\x04\x05\x00\x00\x00Wait\x00\x04\x0b\x00\x00\x00StartSwing\x00\x03\x00\x00\x00\x00\x00\x00`@\x04\x06\x00\x00\x00Print\x00\x04\x06\x00\x00\x00nydde\x00\x03\x00\x00\x00\x00\x00\xa0`@\x03\x9a\x99\x99\x99\x99\x99\xb9?\x04\x07\x00\x00\x00Camera\x00\x04\x07\x00\x00\x00Rumble\x00\x03\x00\x00\x00\x00\x00\x00\xd0?\x04\x11\x00\x00\x00TimeToCompletion\x00\x04\x11\x00\x00\x00DefaultMoveSpeed\x00\x00\x00\x00\x00R\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\n\x00\x00\x00\n\x00\x00\x00\n\x00\x00\x00\n\x00\x00\x00\n\x00\x00\x00\n\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0e\x00\x00\x00\x0e\x00\x00\x00\x0e\x00\x00\x00\x0e\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x13\x00\x00\x00\x13\x00\x00\x00\x13\x00\x00\x00\x13\x00\x00\x00\x14\x00\x00\x00\x14\x00\x00\x00\x14\x00\x00\x00\x15\x00\x00\x00\x15\x00\x00\x00\x15\x00\x00\x00\x15\x00\x00\x00\x16\x00\x00\x00\x16\x00\x00\x00\x16\x00\x00\x00\x18\x00\x00\x00\x18\x00\x00\x00\x18\x00\x00\x00\x18\x00\x00\x00\x18\x00\x00\x00\x18\x00\x00\x00\x18\x00\x00\x00\x18\x00\x00\x00\x1a\x00\x00\x00\x1a\x00\x00\x00\x1a\x00\x00\x00\x1a\x00\x00\x00\x1a\x00\x00\x00\x1a\x00\x00\x00\x1a\x00\x00\x00\x1a\x00\x00\x00\x1a\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00Q\x00\x00\x00\x10\x00\x00\x00attackAnimation\x00\x02\x00\x00\x00Q\x00\x00\x00\r\x00\x00\x00attack1Shape\x00\x03\x00\x00\x00Q\x00\x00\x00\r\x00\x00\x00timeToAttack\x00\x14\x00\x00\x00Q\x00\x00\x00\n\x00\x00\x00endAttack\x00\x1a\x00\x00\x00Q\x00\x00\x00\x00\x00\x00\x00'
+                }
+            }
+        }
+        Component{
+            ClassName : 'CollisionShape'
+            Identifier : 111
+            ShapeComponent{
+                Rectangle{
+                    X : -40.0
+                    Y : 0.0
+                    Width : 90.0
+                    Height : 150.0
+                }
+            }
+            CollisionShapeComponent{
+                Collides : 1
+                ReceivesDamage : 1
+                InflictsDamage : 1
+                MinDepth : -15.0
+                MaxDepth : 15.0
+                Enabled : 1
+            }
+        }
+        Component{
+            ClassName : 'Program'
+            Identifier : 118
+            ProgramComponent{
+                ExecuteOnce : 1
+                Program{
+                    String : $
+
+local self = ...;
+
+self:setAlwaysActive(true);
+
+local timeSinceAttack = 1.5;
+
+while true do
+    Program.Wait(0.2);
+
+    timeSinceAttack = timeSinceAttack + 0.2;
+
+    if EntityController.IsIdle(self) and EntityController.Target(self) then 
+        local health = Health.CurrentPercent(self) / 100.0;
+
+        local attackInterval = 3.5 - 1 * (1 - health);
+        EntityController.SetMoveSpeed(self, 100 + 10 * (1 - health), true);
+
+        if timeSinceAttack > attackInterval then
+            timeSinceAttack = 0;
+            EntityController.PerformAction(self, 110);
+        end
+    end
+end
+
+                    $end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00+\x02\x00\x00local self = ...;\r\n\r\nself:setAlwaysActive(true);\r\n\r\nlocal timeSinceAttack = 1.5;\r\n\r\nwhile true do\r\n\tProgram.Wait(0.2);\r\n\r\n\ttimeSinceAttack = timeSinceAttack + 0.2;\r\n\r\n\tif EntityController.IsIdle(self) and EntityController.Target(self) then \r\n\t\tlocal health = Health.CurrentPercent(self) / 100.0;\r\n\r\n\t\tlocal attackInterval = 3.5 - 1 * (1 - health);\r\n\t\tEntityController.SetMoveSpeed(self, 100 + 10 * (1 - health), true);\r\n\r\n\t\tif timeSinceAttack > attackInterval then\r\n\t\t\ttimeSinceAttack = 0;\r\n\t\t\tEntityController.PerformAction(self, 110);\r\n\t\tend\r\n\tend\r\nend\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x080\x00\x00\x00%\x00\x00\x01K\x00@\x00\xc2\x00\x80\x00\\@\x80\x01A@\x00\x00\x85\x80\x00\x00\x86\xc0@\x01\xc1\x00\x01\x00\x9c@\x00\x01L\x00\xc1\x00\x85@\x01\x00\x86\x80A\x01\xc0\x00\x00\x00\x9c\x80\x00\x01\x9a\x00\x00\x00\x16\x00\xfd\x7f\x85@\x01\x00\x86\xc0A\x01\xc0\x00\x00\x00\x9c\x80\x00\x01\x9a\x00\x00\x00\x16\x80\xfb\x7f\x85\x00\x02\x00\x86@B\x01\xc0\x00\x00\x00\x9c\x80\x00\x01\x8f\x80B\x01\xcd\x80\x80\x85\xce\xc0\x80\x85\xcd\xc0\x00\x86\x05A\x01\x00\x06AC\x02@\x01\x00\x00\x8d\x81\x80\x85\x8e\x81\x01\x87\x8c\x81\x01\x85\xc2\x01\x80\x00\x1cA\x00\x02\x18@\x80\x01\x16\x00\xf7\x7fA\xc0\x03\x00\x05A\x01\x00\x06\x01D\x02@\x01\x00\x00\x81A\x04\x00\x1cA\x80\x01\x16@\xf5\x7f\x1e\x00\x80\x00\x12\x00\x00\x00\x04\x10\x00\x00\x00setAlwaysActive\x00\x03\x00\x00\x00\x00\x00\x00\xf8?\x04\x08\x00\x00\x00Program\x00\x04\x05\x00\x00\x00Wait\x00\x03\x9a\x99\x99\x99\x99\x99\xc9?\x04\x11\x00\x00\x00EntityController\x00\x04\x07\x00\x00\x00IsIdle\x00\x04\x07\x00\x00\x00Target\x00\x04\x07\x00\x00\x00Health\x00\x04\x0f\x00\x00\x00CurrentPercent\x00\x03\x00\x00\x00\x00\x00\x00Y@\x03\x00\x00\x00\x00\x00\x00\xf0?\x03\x00\x00\x00\x00\x00\x00\x0c@\x04\r\x00\x00\x00SetMoveSpeed\x00\x03\x00\x00\x00\x00\x00\x00$@\x03\x00\x00\x00\x00\x00\x00\x00\x00\x04\x0e\x00\x00\x00PerformAction\x00\x03\x00\x00\x00\x00\x00\x80[@\x00\x00\x00\x000\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x05\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\n\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\x0c\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\x0f\x00\x00\x00\x0f\x00\x00\x00\x0f\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x10\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x13\x00\x00\x00\x14\x00\x00\x00\x14\x00\x00\x00\x14\x00\x00\x00\x14\x00\x00\x00\x14\x00\x00\x00\x16\x00\x00\x00\x17\x00\x00\x00\x04\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00/\x00\x00\x00\x10\x00\x00\x00timeSinceAttack\x00\x05\x00\x00\x00/\x00\x00\x00\x07\x00\x00\x00health\x00\x1b\x00\x00\x00.\x00\x00\x00\x0f\x00\x00\x00attackInterval\x00\x1e\x00\x00\x00.\x00\x00\x00\x00\x00\x00\x00'
+                }
+                Enabled : 1
+                Trigger : 1
+            }
+        }
+        Component{
+            ClassName : 'EntityInfo'
+            Identifier : 123
+            EntityInfoComponent{
+                EntityClass : 'boss'
+            }
+        }
+        Component{
+            ClassName : 'SwingableWeaponController'
+            Identifier : 128
+            SwingableWeaponControllerComponent{
+                ControllingModelId : 101
+                ControllingBoneName : 'BoneRightHand3'
+                WeaponTemplateName : 'mason_weapon_bossglow'
+            }
+        }
+        Component{
+            ClassName : 'SwingableWeaponController'
+            Identifier : 133
+            SwingableWeaponControllerComponent{
+                ControllingModelId : 101
+                ControllingBoneName : 'BoneLeftHand3'
+                WeaponTemplateName : 'mason_weapon_bossglow'
+            }
+        }
+    }
+    Scaling 1
+}
+
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_weapon_bossglow'
+        Component{ # Component
+            ClassName 'SwingableWeapon'
+            Identifier 1
+            SwingableWeaponComponent{ # SwingableWeaponComponent
+                ModelId 0
+                TrailId 0
+                ImpactParticleEmitterId 0
+                SwingSoundId 0
+                DamageImpactSoundId 0
+                GlowTrailId 0
+                CollisionShapeId 0
+                GlowId 0
+                BaseLength 50.0
+                GlowLength 65.0
+                GlowIntensity 0.0
+                Width 10.0
+                GlowColor{ # FloatColor
+                    R 0.5
+                    G 0.5
+                    B 0.5
+                    A 0.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'ParticleEmitter'
+            Identifier 2
+            ParticleEmitterComponent{ # ParticleEmitterComponent
+                ParticleId 3
+                ParticleId 4
+                ParticleId 5
+                ModelBindingId 0
+                MaxParticles 30
+                ParentEmitterId 0
+                DestroyWhenFinished 0
+                Emitter{ # ParticleEmitter
+                    Type 3
+                    BaseColor{ # FloatColor
+                        R 0.6666666865348816
+                        G 0.20000001788139343
+                        B 0.18888890743255615
+                        A 0.0
+                    }
+                    Parameter 0.019999999552965164
+                    Parameter 0.4000000059604645
+                    Parameter 1.0
+                    Parameter 10.0
+                    Parameter 0.30000001192092896
+                    Parameter 0.0
+                    Parameter 1.0
+                    HueVariance 0.0
+                    SaturationVariance 0.0
+                    LightnessVariance 0.0
+                    OriginOffset{ # Vector3
+                        X 0.0
+                        Y 0.0
+                        Z 0.0
+                    }
+                }
+                LocalSystem 0
+                Gravity{ # Vector3
+                    X 0.0
+                    Y -1.0
+                    Z 0.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'Particle'
+            Identifier 3
+            ParticleComponent{ # ParticleComponent
+                TextureName 'particle_fure_1'
+                Size 15.0
+            }
+        }
+        Component{ # Component
+            ClassName 'Particle'
+            Identifier 4
+            ParticleComponent{ # ParticleComponent
+                TextureName 'particle_fure_2'
+                Size 20.0
+            }
+        }
+        Component{ # Component
+            ClassName 'Particle'
+            Identifier 5
+            ParticleComponent{ # ParticleComponent
+                TextureName 'particle_fure_3'
+                Size 10.0
+            }
+        }
+        Component{ # Component
+            ClassName 'CollisionShape'
+            Identifier 7
+            ShapeComponent{ # ShapeComponent
+                Rectangle{ # Rectangle
+                    X -10.0
+                    Y -10.0
+                    Width 20.0
+                    Height 20.0
+                }
+            }
+            CollisionShapeComponent{ # CollisionShapeComponent
+                InflictsDamage 1
+                MinDepth -50.0
+                MaxDepth 50.0
+                Enabled 1
+            }
+        }
+        Component{ # Component
+            ClassName 'Damage'
+            Identifier 9
+            DamageComponent{ # DamageComponent
+                MinDamage 1
+                DamageType 0
+                SpecialDamageType 0
+                PhysicalDamageFactor 1.0
+                MagicDamageFactor 0.0
+                IgnoreTargetImmunity 0
+                CanBeBlocked 1
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 101
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 0.644444465637207
+                    G 0.0
+                    B 0.0
+                    A 0.5
+                }
+                Size 20.0
+                NumSegments 10
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 0.800000011920929
+                Offset{ # Vector2
+                    X 0.0
+                    Y 0.0
+                }
+            }
+        }
+        Position{ # Vector2
+            X 0.0
+            Y 0.0
+        }
+        Depth 0.0
+        Rotation 0.0
+        Scaling 1.0
+        LocalAabb{ # Rectangle
+            X -20.0
+            Y -20.0
+            Width 40.0
+            Height 40.0
+        }
+        Hidden 0
+    }
+    Scaling 2.0
+}

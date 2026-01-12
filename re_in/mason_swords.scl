@@ -1,0 +1,499 @@
+Name 'mason_weapons'
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_brasssword'
+        Component{ # Component
+            ClassName 'Transform'
+            Identifier 4
+        }
+        Component{
+            ClassName 'ModelTransformController'
+            Identifier 19
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 0.2
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'weapon_ironsword'
+                YRotation 0.0
+                EmissionFactor 1.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 0.644444465637207
+                    B 0.4333333373069763
+                    A 1.0
+                }
+            }
+        }
+        Component{
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{
+                ModelId 101
+                RotationSpeed 0.2
+            }
+        }
+        Component{ # Component
+            ClassName 'ObjectLinkController'
+            Identifier 106
+            ObjectLinkControllerComponent{ # ObjectLinkControllerComponent
+                TargetObjectIdentifier ''
+                TargetBoneIdentifier ''
+                LocalOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                WorldOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                LocalRotation{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_broadsword'
+        Component{ # Component
+            ClassName 'Transform'
+            Identifier 4
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'weapon_broadsword'
+                YRotation 0.0
+                EmissionFactor 1.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{
+                ModelId 101
+                RotationSpeed 0.2
+            }
+        }
+        Component{ # Component
+            ClassName 'ObjectLinkController'
+            Identifier 106
+            ObjectLinkControllerComponent{ # ObjectLinkControllerComponent
+                TargetObjectIdentifier ''
+                TargetBoneIdentifier ''
+                LocalOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                WorldOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                LocalRotation{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_ironsword'
+        Component{ # Component
+            ClassName 'Transform'
+            Identifier 4
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'weapon_ironsword'
+                YRotation 0.0
+                EmissionFactor 1.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{
+                ModelId 101
+                RotationSpeed 0.2
+            }
+        }
+        Component{ # Component
+            ClassName 'ObjectLinkController'
+            Identifier 106
+            ObjectLinkControllerComponent{ # ObjectLinkControllerComponent
+                TargetObjectIdentifier ''
+                TargetBoneIdentifier ''
+                LocalOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                WorldOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                LocalRotation{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_legendsword'
+        Component{ # Component
+            ClassName 'Transform'
+            Identifier 4
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'weapon_legendsword'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{
+                ModelId 101
+                RotationSpeed 0.2
+            }
+        }
+        Component{ # Component
+            ClassName 'ObjectLinkController'
+            Identifier 106
+            ObjectLinkControllerComponent{ # ObjectLinkControllerComponent
+                TargetObjectIdentifier ''
+                TargetBoneIdentifier ''
+                LocalOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                WorldOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                LocalRotation{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_magicsword'
+        Component{ # Component
+            ClassName 'Transform'
+            Identifier 4
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'weapon_magicsword'
+                YRotation 0.0
+                EmissionFactor 1.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{
+                ModelId 101
+                RotationSpeed 0.2
+            }
+        }
+        Component{ # Component
+            ClassName 'ObjectLinkController'
+            Identifier 106
+            ObjectLinkControllerComponent{ # ObjectLinkControllerComponent
+                TargetObjectIdentifier ''
+                TargetBoneIdentifier ''
+                LocalOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                WorldOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                LocalRotation{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_needle'
+        Component{ # Component
+            ClassName 'Transform'
+            Identifier 4
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'weapon_ironsword'
+                YRotation 0.0
+                EmissionFactor 1.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 0.7222222089767456
+                    B 0.8222222328186035
+                    A 1.0
+                }
+            }
+        }
+        Component{
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{
+                ModelId 101
+                RotationSpeed 0.2
+            }
+        }
+        Component{ # Component
+            ClassName 'ObjectLinkController'
+            Identifier 106
+            ObjectLinkControllerComponent{ # ObjectLinkControllerComponent
+                TargetObjectIdentifier ''
+                TargetBoneIdentifier ''
+                LocalOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                WorldOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                LocalRotation{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_thorn'
+        Component{ # Component
+            ClassName 'Transform'
+            Identifier 4
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'weapon_broadsword'
+                YRotation 0.0
+                EmissionFactor 1.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 0.6777777671813965
+                    G 1.0
+                    B 0.644444465637207
+                    A 1.0
+                }
+            }
+        }
+        Component{
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{
+                ModelId 101
+                RotationSpeed 0.2
+            }
+        }
+        Component{ # Component
+            ClassName 'ObjectLinkController'
+            Identifier 106
+            ObjectLinkControllerComponent{ # ObjectLinkControllerComponent
+                TargetObjectIdentifier ''
+                TargetBoneIdentifier ''
+                LocalOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                WorldOffset{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                LocalRotation{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}

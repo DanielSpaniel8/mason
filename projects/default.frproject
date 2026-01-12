@@ -1,0 +1,14 @@
+base "mason_base.apk"
+out "mason_dev.apk"
+
+recode {
+    "*"
+}
+
+add {
+    "extra"
+    "button_assets"
+    "paperwork" > "assets"
+}
+
+command_prefix "adb install"

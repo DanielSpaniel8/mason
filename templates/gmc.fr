@@ -1,0 +1,329 @@
+# usage: [type;top_tex;side_tex]
+
+Template{
+    Object{
+        Identifier : '$1_2'
+        Component{
+            ClassName : 'GroundPolygon'
+            Identifier : 100
+            GroundPolygonComponent{
+                Polygon{
+                    Vertex{
+                        X : -128.7085723876953
+                        Y : 30.631393432617188
+                    }
+                    Vertex{
+                        X : -80.8993911743164
+                        Y : -32.45013427734375
+                    }
+                    Vertex{
+                        X : 77.92414855957031
+                        Y : -18.009368896484375
+                    }
+                    Vertex{
+                        X : 128.7085723876953
+                        Y : 32.45013427734375
+                    }
+                    Convex : 0
+                    Closed : 1
+                }
+                Collides : 1
+                MinDepth : -65.0
+                MaxDepth : 65.0
+                OnCollide{
+                }
+            }
+        }
+        Component{
+            ClassName : 'GroundMesh'
+            Identifier : 101
+            GroundMeshComponent{
+                LocalAabb{
+                    X : -138.7085723876953
+                    Y : -42.45013427734375
+                    Width : 277.4171447753906
+                    Height : 84.9002685546875
+                }
+                SurfaceMesh{
+                    NumVertices : 20
+                    NumFaces : 14
+                    Indices{
+                        ValueType : 4
+                        ValuesPerVertex : 1
+                        Stride : 2
+                        DataOffset : 0
+                    }
+                    Vertices{
+                        ValueType : 7
+                        ValuesPerVertex : 3
+                        Stride : 32
+                        DataOffset : 0
+                    }
+                    Normals{
+                        ValueType : 7
+                        ValuesPerVertex : 3
+                        Stride : 32
+                        DataOffset : 12
+                    }
+                    TexCoordSet{
+                        ValueType : 7
+                        ValuesPerVertex : 2
+                        Stride : 32
+                        DataOffset : 24
+                    }
+                    Material{
+                        AmbientColor{
+                            R : 1.0
+                            G : 1.0
+                            B : 1.0
+                            A : 1.0
+                        }
+                        DiffuseColor{
+                            R : 1.0
+                            G : 1.0
+                            B : 1.0
+                            A : 1.0
+                        }
+                        SpecularColor{
+                            R : 1.0
+                            G : 1.0
+                            B : 1.0
+                            A : 1.0
+                        }
+                        Shininess : 0.0
+                        Texture{
+                            Name : '$2'
+                            PixelFormat : 1
+                            ImageType : 2
+                        }
+                    }
+                    BoundingBox{
+                        X : -131.70849609375
+                        Y : 5.610197067260742
+                        Z : -70.0
+                        Width : 263.4169921875
+                        Height : 26.86113166809082
+                        Depth : 140.0
+                    }
+                    VertexData : '`\xb5\x03C\xa4\xe2\x01B\x00\x00\x82\xc2\xee\x82\xe7\xbb^\xfe\x7f?\x00\x00\x00\x00\x00\x00\x00?\x90\xc2u>`\xb5\x03C\xa4\xe2\x01B\x00\x00\x82B\xee\x82\xe7\xbb^\xfe\x7f?\x00\x00\x00\x00\x00\x00\x00?\\\x8fB?`\xb5\x03CH\xc5\xb3A\x00\x00\x8cB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\x1f\x85\xeb>\x14\xaeG?`\xb5\x03C \x15\xef@33\x82B\xee\x82\xe7;^\xfe\x7f\xbf\x00\x00\x00\x80\xcd\xcc\xcc>\x93\xa9B?`\xb5\x03C \x15\xef@\xcd\xcc\x81\xc2\xee\x82\xe7;^\xfe\x7f\xbf\x00\x00\x00\x80\xcd\xcc\xcc>j+v>`\xb5\x03CH\xc5\xb3A\x00\x00\x8c\xc2\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\x1f\x85\xeb>\xaeGa>`\xb5\x03C\xa4\xe2\x01B\x00\x00\x82\xc2\xee\x82\xe7\xbb^\xfe\x7f?\x00\x00\x00\x00\x00\x00\x00?\x90\xc2u>`\xb5\x03C\xa4\xe2\x01B\x00\x00\x82B\xee\x82\xe7\xbb^\xfe\x7f?\x00\x00\x00\x00\x00\x00\x00?\\\x8fB?`\xb5\x03CH\xc5\xb3A\x00\x00\x8cB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\x00\x00\x00?8\x02N?`\xb5\x03C \x15\xef@33\x82B\xee\x82\xe7;^\xfe\x7f\xbf\x00\x00\x00\x80\x00\x00\x00?\xde*^?`\xb5\x03\xc3\xaf\xe1\xf4A\x00\x00\x82\xc2\xee\x82\xe7\xbb^\xfe\x7f?\x00\x00\x00\x00\x05\xcd\xc3?\x90\xc2u>`\xb5\x03\xc3\xaf\xe1\xf4A\x00\x00\x82B\xee\x82\xe7\xbb^\xfe\x7f?\x00\x00\x00\x00\x05\xcd\xc3?\\\x8fB?`\xb5\x03\xc3\xaf\xe1\xa4A\x00\x00\x8cB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\x05\xcd\xc3?8\x02N?`\xb5\x03\xc3\xbc\x86\xb3@33\x82B\xee\x82\xe7;^\xfe\x7f\xbf\x00\x00\x00\x80\x05\xcd\xc3?\xde*^?`\xb5\x03\xc3\xaf\xe1\xf4A\x00\x00\x82\xc2\xee\x82\xe7\xbb^\xfe\x7f?\x00\x00\x00\x00\x05\xcd\xc3?\x90\xc2u>`\xb5\x03\xc3\xaf\xe1\xf4A\x00\x00\x82B\xee\x82\xe7\xbb^\xfe\x7f?\x00\x00\x00\x00\x05\xcd\xc3?\\\x8fB?`\xb5\x03\xc3\xaf\xe1\xa4A\x00\x00\x8cB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\xbd\xeb\xc8?\x14\xaeG?`\xb5\x03\xc3\xbc\x86\xb3@33\x82B\xee\x82\xe7;^\xfe\x7f\xbf\x00\x00\x00\x80\xd2\x99\xd0?\x93\xa9B?`\xb5\x03\xc3\xbc\x86\xb3@\xcd\xcc\x81\xc2\xee\x82\xe7;^\xfe\x7f\xbf\x00\x00\x00\x80\xd2\x99\xd0?j+v>`\xb5\x03\xc3\xaf\xe1\xa4A\x00\x00\x8c\xc2\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\xbd\xeb\xc8?\xaeGa>'
+                    IndexData : '\x00\x00\x04\x00\x05\x00\x00\x00\x03\x00\x04\x00\x00\x00\x01\x00\x03\x00\x01\x00\x02\x00\x03\x00\x06\x00\n\x00\x0b\x00\x07\x00\x06\x00\x0b\x00\x07\x00\x0b\x00\x0c\x00\x08\x00\x07\x00\x0c\x00\x08\x00\x0c\x00\r\x00\t\x00\x08\x00\r\x00\x0e\x00\x13\x00\x12\x00\x0e\x00\x12\x00\x11\x00\x0e\x00\x11\x00\x0f\x00\x11\x00\x10\x00\x0f\x00'
+                }
+                SurfaceMesh{
+                    NumVertices : 8
+                    NumFaces : 6
+                    Indices{
+                        ValueType : 4
+                        ValuesPerVertex : 1
+                        Stride : 2
+                        DataOffset : 0
+                    }
+                    Vertices{
+                        ValueType : 7
+                        ValuesPerVertex : 3
+                        Stride : 32
+                        DataOffset : 0
+                    }
+                    Normals{
+                        ValueType : 7
+                        ValuesPerVertex : 3
+                        Stride : 32
+                        DataOffset : 12
+                    }
+                    TexCoordSet{
+                        ValueType : 7
+                        ValuesPerVertex : 2
+                        Stride : 32
+                        DataOffset : 24
+                    }
+                    Material{
+                        AmbientColor{
+                            R : 1.0
+                            G : 1.0
+                            B : 1.0
+                            A : 1.0
+                        }
+                        DiffuseColor{
+                            R : 1.0
+                            G : 1.0
+                            B : 1.0
+                            A : 1.0
+                        }
+                        SpecularColor{
+                            R : 1.0
+                            G : 1.0
+                            B : 1.0
+                            A : 1.0
+                        }
+                        Shininess : 0.0
+                        Texture{
+                            Name : '$3'
+                            PixelFormat : 1
+                            ImageType : 2
+                        }
+                    }
+                    BoundingBox{
+                        X : -128.7085723876953
+                        Y : -32.45013427734375
+                        Z : -60.0
+                        Width : 257.4171447753906
+                        Height : 64.9002685546875
+                        Depth : 120.0
+                    }
+                    VertexData : "e\xb5\x00\xc3\x18\r\xf5A\x00\x00p\xc24\x06L\xbf\x04\xa1\x1a\xbf\x00\x00\x00\x00\x00\x00\x00?\xb8\x1e\x85>e\xb5\x00\xc3\x18\r\xf5A\x00\x00pB4\x06L\xbf\x04\xa1\x1a\xbf\x00\x00\x00\x00\x00\x00\x00?\xa4p=?}\xcc\xa1\xc2\xf0\xcc\x01\xc2\x00\x00p\xc26\xa2j\xbeg0y\xbf\x00\x00\x00\x00'\rQ?\xb8\x1e\x85>}\xcc\xa1\xc2\xf0\xcc\x01\xc2\x00\x00pB6\xa2j\xbeg0y\xbf\x00\x00\x00\x00'\rQ?\xa4p=?*\xd9\x9bB0\x13\x90\xc1\x00\x00p\xc2\xa4o\x97>\xcb\x8bt\xbf\x00\x00\x00\x00\xc4-\xba?\xb8\x1e\x85>*\xd9\x9bB0\x13\x90\xc1\x00\x00pB\xa4o\x97>\xcb\x8bt\xbf\x00\x00\x00\x00\xc4-\xba?\xa4p=?e\xb5\x00C\xf0\xcc\x01B\x00\x00p\xc2\xffo4?p\x995\xbf\x00\x00\x00\x00L\xd5\xde?\xb8\x1e\x85>e\xb5\x00C\xf0\xcc\x01B\x00\x00pB\xffo4?p\x995\xbf\x00\x00\x00\x00L\xd5\xde?\xa4p=?"
+                    IndexData : '\x00\x00\x02\x00\x03\x00\x01\x00\x00\x00\x03\x00\x02\x00\x04\x00\x05\x00\x03\x00\x02\x00\x05\x00\x04\x00\x06\x00\x07\x00\x05\x00\x04\x00\x07\x00'
+                }
+                FrontMesh{
+                    NumVertices : 6
+                    NumFaces : 2
+                    Vertices{
+                        ValueType : 7
+                        ValuesPerVertex : 3
+                        Stride : 32
+                        DataOffset : 0
+                    }
+                    Normals{
+                        ValueType : 7
+                        ValuesPerVertex : 3
+                        Stride : 32
+                        DataOffset : 12
+                    }
+                    TexCoordSet{
+                        ValueType : 7
+                        ValuesPerVertex : 2
+                        Stride : 32
+                        DataOffset : 24
+                    }
+                    Material{
+                        AmbientColor{
+                            R : 1.0
+                            G : 1.0
+                            B : 1.0
+                            A : 1.0
+                        }
+                        DiffuseColor{
+                            R : 1.0
+                            G : 1.0
+                            B : 1.0
+                            A : 1.0
+                        }
+                        SpecularColor{
+                            R : 1.0
+                            G : 1.0
+                            B : 1.0
+                            A : 1.0
+                        }
+                        Shininess : 0.0
+                        Texture{
+                            Name : '$3'
+                            PixelFormat : 1
+                            ImageType : 2
+                        }
+                    }
+                    BoundingBox{
+                        X : -128.7085723876953
+                        Y : -32.45013427734375
+                        Z : 60.0
+                        Width : 257.4171447753906
+                        Height : 64.9002685546875
+                        Depth : 0.0
+                    }
+                    VertexData : 'e\xb5\x00\xc3\x18\r\xf5A\x00\x00pB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\x80\x0bs\xbc\xd6]\x1f?}\xcc\xa1\xc2\xf0\xcc\x01\xc2\x00\x00pB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\xd8\xa24>\xc8\x8a\xbd>*\xd9\x9bB0\x13\x90\xc1\x00\x00pB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?Y\xcbO?\xe8\x1d\xdb>e\xb5\x00\xc3\x18\r\xf5A\x00\x00pB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\x80\x0bs\xbc\xd6]\x1f?*\xd9\x9bB0\x13\x90\xc1\x00\x00pB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?Y\xcbO?\xe8\x1d\xdb>e\xb5\x00C\xf0\xcc\x01B\x00\x00pB\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x80?\x17\xe6\x81?\x9c:!?'
+                }
+                Color{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Component{
+            ClassName : 'GroundMeshGenerator'
+            Identifier : 102
+            GroundMeshGeneratorComponent{
+                GroundPolygonId : 100
+                TargetMeshId : 101
+                FrontTextureMappingId : 107
+                SurfaceTextureMappingId : 106
+                RandomSeed : 1291618994
+                HorizNoise : 0.0
+                MeshType : 1
+                SurfaceWidth : 120.0
+                HatHeight : 25.0
+                HatWidthOffset1 : 5.0
+                HatWidthOffset2 : 5.0
+            }
+        }
+        Component{
+            ClassName : 'TextureMapping'
+            Identifier : 106
+            TextureMappingComponent{
+                TextureName : '$2'
+                Scale : 250.0
+                Offset{
+                    X : 0.0
+                    Y : 0.0
+                }
+            }
+        }
+        Component{
+            ClassName : 'TextureMapping'
+            Identifier : 107
+            TextureMappingComponent{
+                TextureName : '$3'
+                Scale : 250.0
+                Offset{
+                    X : 0.0
+                    Y : 0.0
+                }
+            }
+        }
+        Component{
+            ClassName : 'CollisionShape'
+            Identifier : 108
+            ParentComponentIdentifier : 100
+            ShapeComponent{
+                Polygon{
+                    Vertex{
+                        X : -128.7085723876953
+                        Y : 30.631393432617188
+                    }
+                    Vertex{
+                        X : -80.8993911743164
+                        Y : -32.45013427734375
+                    }
+                    Vertex{
+                        X : 77.92414855957031
+                        Y : -18.009368896484375
+                    }
+                    Vertex{
+                        X : 128.7085723876953
+                        Y : 32.45013427734375
+                    }
+                    Convex : 0
+                    Closed : 1
+                }
+            }
+            CollisionShapeComponent{
+                IsGround : 1
+                MinDepth : -65.0
+                MaxDepth : 65.0
+                Enabled : 1
+            }
+        }
+        Position{
+            X : 3288.104736328125
+            Y : 398.1299743652344
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : -128.7085723876953
+            Y : -32.45013427734375
+            Width : 257.4171447753906
+            Height : 64.9002685546875
+        }
+        Hidden : 0
+    }
+}

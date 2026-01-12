@@ -1,0 +1,643 @@
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_sshard_blue'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 4.71238899230957
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'sshard_blue'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 0.5
+                    G 0.5
+                    B 1.0
+                    A 0.5
+                }
+                Size 15.0
+                NumSegments 8
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 0.800000011920929
+                Offset{ # Vector2
+                    X 0.0
+                    Y 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_sshard_red'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 4.71238899230957
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'sshard_red'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 1.0
+                    G 0.5222222208976746
+                    B 0.5222222208976746
+                    A 0.5111111402511597
+                }
+                Size 15.0
+                NumSegments 8
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 0.800000011920929
+                Offset{ # Vector2
+                    X 0.0
+                    Y 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_sshard_yellow'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 4.71238899230957
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'sshard_yellow'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 0.7444446086883545
+                    G 0.7444444894790649
+                    B 0.0
+                    A 0.18888893723487854
+                }
+                Size 15.0
+                NumSegments 8
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 0.800000011920929
+                Offset{ # Vector2
+                    X 0.0
+                    Y 0.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_item_firetrinket'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 3.1415927410125732
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'item_firetrinket'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y -15.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 0.0
+                    G 1.0
+                    B 0.0
+                    A 1.0
+                }
+                Size 25.0
+                NumSegments 16
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 1.2000000476837158
+                Offset{ # Vector2
+                    X 0.0
+                    Y 14.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_item_icetrinket'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 3.1415927410125732
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'item_icetrinket'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y -15.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 0.0
+                    G 1.0
+                    B 0.0
+                    A 1.0
+                }
+                Size 25.0
+                NumSegments 16
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 1.2000000476837158
+                Offset{ # Vector2
+                    X 0.0
+                    Y 15.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_item_shadowtrinket'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 3.1415927410125732
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'item_shadowtrinket'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y -15.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 0.0
+                    G 1.0
+                    B 0.0
+                    A 1.0
+                }
+                Size 25.0
+                NumSegments 16
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 1.2000000476837158
+                Offset{ # Vector2
+                    X 0.0
+                    Y 14.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_item_firetrinket_off'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 3.1415927410125732
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'item_firetrinket'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y -15.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 1.0
+                    G 0.0
+                    B 0.0
+                    A 1
+                }
+                Size 25.0
+                NumSegments 16
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 1.2000000476837158
+                Offset{ # Vector2
+                    X 0.0
+                    Y 14.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_item_icetrinket_off'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 3.1415927410125732
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'item_icetrinket'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y -15.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 1.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Size 25.0
+                NumSegments 16
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 1.2000000476837158
+                Offset{ # Vector2
+                    X 0.0
+                    Y 15.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_item_shadowtrinket_off'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+                RotationSpeed 3.1415927410125732
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'item_shadowtrinket'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y -15.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 1.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Size 25.0
+                NumSegments 16
+                Depth 15.0
+                PulseAmount 0.15000000596046448
+                PulseTime 1.2000000476837158
+                Offset{ # Vector2
+                    X 0.0
+                    Y 14.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}
+
+
+Template{ # ObjectTemplate
+    Object{ # SceneObject
+        Identifier 'mason_item_key_yellow'
+        Component{ # Component
+            ClassName 'ModelTransformController'
+            Identifier 3
+            ModelTransformControllerComponent{ # ModelTransformControllerComponent
+                ModelId 101
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'item_key_yellow'
+                YRotation 0.0
+                EmissionFactor 5.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y -15.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'SimpleGlow'
+            Identifier 102
+            SimpleGlowComponent{ # SimpleGlowComponent
+                Color{ # FloatColor
+                    R 0.8000001907348633
+                    G 0.8000000715255737
+                    B 0.0
+                    A 0.5
+                }
+                Size 15.0
+                NumSegments 8
+                Depth 15.0
+                PulseAmount 0.05
+                PulseTime 0.6
+                Offset{ # Vector2
+                    X 0.0
+                    Y 15.0
+                }
+            }
+        }
+    }
+    Scaling 1.0
+}

@@ -1,0 +1,397 @@
+Name 'mason_stuff'
+
+Template{
+    Object{
+        Identifier : 'mason_focus'
+        Component{
+            ClassName : 'CollisionShape'
+            Identifier : 1
+            ShapeComponent{
+                Rectangle{
+                    X : 0.0
+                    Width : 1.0
+                    Y : 0.0
+                    Height : 1.0
+                }
+            }
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier 'finder_marker'
+        Component{
+            ClassName 'Touchable'
+            Identifier 1
+            TouchableComponent{
+                TouchRadius 25
+                OnTouch{
+                    String
+$
+$source[aux/finder_marker_ontouch.lua;]
+$end
+                    Bytes @compile
+                }
+            }
+        }
+        Component{
+            ClassName 'SimpleGlow'
+            Identifier 2
+            SimpleGlowComponent{
+                Color{
+                    R .25
+                    G .77
+                    B .26
+                    A .8
+                }
+                Size 20
+                NumSegments 4
+                PulseTime 1
+            }
+        }
+        OnLoad{
+            String
+$
+$source[aux/finder_marker_onload.lua;]
+$end
+            Bytes @compile
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier 'finder_marker_swordigo'
+        Component{
+            ClassName 'Touchable'
+            Identifier 1
+            TouchableComponent{
+                TouchRadius 25
+                OnTouch{
+                    String
+$
+$source[aux/finder_marker_ontouch.lua;]
+$end
+                    Bytes @compile
+                }
+            }
+        }
+        Component{
+            ClassName 'SimpleGlow'
+            Identifier 2
+            SimpleGlowComponent{
+                Color{
+                    R .77
+                    G .25
+                    B .26
+                    A .8
+                }
+                Size 20
+                NumSegments 3
+                PulseTime 1
+            }
+        }
+        OnLoad{
+            String
+$
+$source[aux/finder_marker_onload.lua;]
+$end
+            Bytes @compile
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier 'finder_marker_hidden'
+        Component{
+            ClassName 'Touchable'
+            Identifier 1
+            TouchableComponent{
+                TouchRadius 25
+                OnTouch{
+                    String
+$
+$source[aux/finder_marker_ontouch.lua;]
+$end
+                    Bytes @compile
+                }
+            }
+        }
+        Component{
+            ClassName 'SimpleGlow'
+            Identifier 2
+            SimpleGlowComponent{
+                Color{
+                    R .77
+                    G .25
+                    B .77
+                    A .8
+                }
+                Size 20
+                NumSegments 30
+                PulseTime 1
+            }
+        }
+        OnLoad{
+            String
+$
+$source[aux/finder_marker_onload.lua;]
+$end
+            Bytes @compile
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'thread_obj'
+        OnLoad{
+            String : $
+local self = ...
+while true do
+    Program.Wait(0.01)
+    if self.func then
+        if self.args then
+            self.func(self.args)
+        else
+            self.func()
+        end
+        break
+    end
+end
+self:destroy()
+$end
+            Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x03\x15\x00\x00\x00%\x00\x00\x01E\x00\x00\x00\x81@\x00\x00\\@\x00\x01F\x80@\x00Z\x00\x00\x00\x16@\xfe\x7fF\xc0@\x00Z\x00\x00\x00\x16\xc0\x00\x80F\x80@\x00\x86\xc0@\x00\\@\x00\x01\x16\xc0\x00\x80F\x80@\x00\\@\x80\x00\x16\x00\x00\x80\x16\x80\xfb\x7fK\x00A\x00\\@\x00\x01\x1e\x00\x80\x00\x05\x00\x00\x00\x04\x05\x00\x00\x00wait\x00\x03\xfc\xa9\xf1\xd2Mb@?\x04\x05\x00\x00\x00func\x00\x04\x05\x00\x00\x00args\x00\x04\x08\x00\x00\x00destroy\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+        }
+    }
+    Scaling : 1.0
+}
+
+Template{
+    Object{
+        Identifier : 'mason_typeph'
+        Component{
+            ClassName : 'Light'
+            Identifier : 118
+            LightComponent{
+                Type : 3
+                Intensity : 2.0
+                Color{
+                    R : 1.0
+                    G : 0.47999998927116394
+                    B : 0.0
+                    A : 0.0
+                }
+                LinearAttenuation : 0.0
+                QuadraticAttenuation : 0.00019999999494757503
+                Offset{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Radius : 150.0
+            }
+        }
+        Component{
+            ClassName : 'ParticleEmitter'
+            Identifier : 120
+            ParticleEmitterComponent{
+                ParticleId : 123
+                ParticleId : 124
+                ParticleId : 125
+                ModelBindingId : 0
+                MaxParticles : 30
+                ParentEmitterId : 0
+                DestroyWhenFinished : 0
+                Emitter{
+                    Type : 3
+                    BaseColor{
+                        R : 0.4888888895511627
+                        G : 0.26324790716171265
+                        B : 0.0
+                        A : 0.0
+                    }
+                    Parameter : 0.009999999776482582
+                    Parameter : 0.3499999940395355
+                    Parameter : 0.6000000238418579
+                    Parameter : 20.0
+                    Parameter : 0.5
+                    Parameter : 0.0
+                    Parameter : 1.0
+                    HueVariance : 0.0
+                    SaturationVariance : 0.0
+                    LightnessVariance : 0.0
+                    OriginOffset{
+                        X : 0.0
+                        Y : 0.0
+                        Z : 5.0
+                    }
+                }
+                LocalSystem : 0
+            }
+        }
+        Component{
+            ClassName : 'Particle'
+            Identifier : 123
+            ParticleComponent{
+                TextureName : 'particle_fure_1'
+                Size : 60.0
+            }
+        }
+        Component{
+            ClassName : 'Particle'
+            Identifier : 124
+            ParticleComponent{
+                TextureName : 'particle_fure_2'
+                Size : 40.0
+            }
+        }
+        Component{
+            ClassName : 'Particle'
+            Identifier : 125
+            ParticleComponent{
+                TextureName : 'particle_fure_3'
+                Size : 70.0
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : -20.0
+            Y : -22.0
+            Width : 40.0
+            Height : 42.0
+        }
+        Hidden : 0
+    }
+    Scaling : 0.699999988079071
+}
+
+Template{
+    Object{
+        Identifier : 'touchme'
+        Component{
+            ClassName : 'Touchable'
+            Identifier : 1
+            TouchableComponent{
+                TouchRadius : 30
+                OnTouch{
+                    String : $
+local self = ...
+if self.onClick and not self.clicked then
+    self.onClick()
+    self.clicked = true
+end
+Program.Wait(self.doubleClickInterval or 0.03)
+if self.clicked then
+    if self.onDoubleClick then
+        self.onDoubleClick()
+    end
+end
+self.clicked = false
+$end
+                }
+            }
+        }
+        OnLoad{
+            String : $
+local self = ...
+while true do
+    Program.Wait(0.0001)
+    local p = self.parent
+    if p and self.offset then
+        self:setPosition(p:position() + self.offset)
+    end
+end
+$end
+        }
+    }
+    Scaling 1
+}
+
+Program{
+    String : $
+Touchable = Touchable or {}
+function Touchable.New(identifier, onClick, onDoubleClick, doubleClickInterval, parent, offset)
+    local obj = Scene.CreateObject("touchme", identifier, parent)
+    obj:setAlwaysActive(true)
+    obj.onClick = onClick
+    obj.onDoubleClick = onDoubleClick
+    obj.doubleClickInterval = doubleClickInterval
+    if parent then
+        obj.parent = parent
+        obj.offset = offset or Vector3.New(0,0,0)
+    end
+    return obj
+end
+$end
+}
+
+Template{
+    Object{
+        Identifier 'glow_green'
+        Component{
+            ClassName 'SimpleGlow'
+            Identifier 2
+            SimpleGlowComponent{
+                Color{
+                    R .25
+                    G .77
+                    B .26
+                    A .8
+                }
+                Size 20
+                NumSegments 25
+                PulseTime 1
+            }
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier 'glow_red'
+        Component{
+            ClassName 'SimpleGlow'
+            Identifier 2
+            SimpleGlowComponent{
+                Color{
+                    R .77
+                    G .25
+                    B .26
+                    A .8
+                }
+                Size 20
+                NumSegments 25
+                PulseTime 1
+            }
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier 'overlaytext'
+        Component{
+            ClassName 'OverlayText'
+            Identifier 1
+            OverlayTextComponent{
+                Text ''
+            }
+        }
+    }
+    Scaling 1
+}

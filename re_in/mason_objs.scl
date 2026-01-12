@@ -1,0 +1,1155 @@
+Template{
+    Object{
+        Identifier : 'statue_knight'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'statue_knight'
+                YRotation : -1.5707963705062866
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'statue_shieldknight'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'statue_shieldknight'
+                YRotation : 0.7853981852531433
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'chair'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'chair1'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'bookshelf'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'bookshelf'
+                YRotation : 4.71238899230957
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'bed'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'bed'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'herobed'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'bed_hero'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'carpet'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'carpet1'
+                YRotation : 0.0
+                EmissionFactor : 0.20000000298023224
+                XRotation : 0.0
+                ShatterColor{
+                    R : 0.0
+                    G : 0.0
+                    B : 0.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'table'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'table1'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 0.0
+                    G : 0.0
+                    B : 0.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'wall_window'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'wall_window'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 0.0
+                    G : 0.0
+                    B : 0.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'house_wall'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'wall'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 0.0
+                    G : 0.0
+                    B : 0.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'town_house1'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'town_house1'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 0.0
+                    G : 0.0
+                    B : 0.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'town_house2'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'town_house3'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 0.0
+                    G : 0.0
+                    B : 0.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'house_door_open'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'house_door_open'
+                YRotation : 0.0
+                EmissionFactor : 0.5
+                XRotation : 0.0
+                ShatterColor{
+                    R : 0.0
+                    G : 0.0
+                    B : 0.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'house_door'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'house_door'
+                YRotation : 0.0
+                EmissionFactor : 0.5
+                XRotation : 0.0
+                ShatterColor{
+                    R : 0.0
+                    G : 0.0
+                    B : 0.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'wasteland_house'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'wasteland_house2'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'wasteland_ruin1'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'wasteland_ruin1'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 658.629150390625
+            Y : 277.8680419921875
+        }
+        Depth : -125.1390380859375
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : -125.33799743652344
+            Y : -4.018829822540283
+            Width : 250.15513610839844
+            Height : 240.91929626464844
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
+        Identifier : 'wasteland_ruin2'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'wasteland_ruin2'
+                YRotation : 0.0
+                EmissionFactor : 0.0
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+            }
+        }
+        Position{
+            X : 0.0
+            Y : 0.0
+        }
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : 0.0
+            Y : 0.0
+            Width : 0.0
+            Height : 0.0
+        }
+        Hidden : 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{ # SceneObject
+        Identifier 'npc_elf'
+        Component{ # Component
+            ClassName 'MonsterEntity'
+            Identifier 107
+            EntityComponent{ # EntityComponent
+                FacingDirection 1
+                PhysicsEnabled 0
+            }
+            MonsterEntityComponent{ # MonsterEntityComponent
+                GivesExperience 1
+                DefaultDeathAnimation 1
+            }
+        }
+        Component{ # Component
+            ClassName 'CollisionShape'
+            Identifier 111
+            ShapeComponent{ # ShapeComponent
+                Rectangle{ # Rectangle
+                    X -20.0
+                    Y -34.29399871826172
+                    Width 40.0
+                    Height 69.29399871826172
+                }
+            }
+            CollisionShapeComponent{ # CollisionShapeComponent
+                Collides 1
+                ReceivesDamage 1
+                MinDepth -15.0
+                MaxDepth 15.0
+                Enabled 1
+            }
+        }
+        Component{ # Component
+            ClassName 'Health'
+            Identifier 114
+            HealthComponent{ # HealthComponent
+                MaxHealth 1
+                HEALTH_TYPE 1
+                BarOffset{ # Vector3
+                    X 0.0
+                    Y 50.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'StaticMonsterController'
+            Identifier 117
+            MonsterControllerComponent{ # MonsterControllerComponent
+                WalkSpeed 100.0
+                AnimationControllerId 122
+                EntityId 107
+                RoamAreaId 0
+            }
+            StaticMonsterControllerComponent{ # StaticMonsterControllerComponent
+                AnimationId 121
+            }
+        }
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 120
+            ModelComponent{ # ModelComponent
+                Name 'npc_elf1'
+                YRotation -0.7853981852531433
+                EmissionFactor 0.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 0.0
+                    G 0.0
+                    B 0.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 0
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'KeyframeAnimation'
+            Identifier 121
+            KeyframeAnimationComponent{ # KeyframeAnimationComponent
+                ModelId 120
+                Name 'npc_female_stand'
+                Repeating 1
+                SpeedMultiplier 0.5
+                Running 1
+            }
+        }
+        Component{ # Component
+            ClassName 'AnimationController'
+            Identifier 122
+            AnimationControllerComponent{ # AnimationControllerComponent
+                ModelId 120
+                DefaultAnimationId 0
+                SelfUpdate 0
+            }
+        }
+        Component{ # Component
+            ClassName 'EntityController'
+            Identifier 134
+            EntityControllerComponent{ # EntityControllerComponent
+                EntityId 107
+                AnimationControllerId 122
+                DefaultMoveAnimationId 121
+                RoamAreaId 111
+                DefaultMoveSpeed 100.0
+                DefaultAcceleration 800.0
+                TargetingDistance 0.0
+                MovementBehavior 1
+            }
+        }
+        Position{ # Vector2
+            X -274.9534606933594
+            Y 379.80352783203125
+        }
+        Depth -44.464324951171875
+        Rotation 0.0
+        Scaling 1.0
+        LocalAabb{ # Rectangle
+            X -45.0
+            Y -36.28841018676758
+            Width 90.0
+            Height 136.2884063720703
+        }
+        Hidden 0
+    }
+    Scaling 1
+}
+
+Template{
+    Object{ # SceneObject
+        Identifier 'selma'
+        Component{ # Component
+            ClassName 'Model'
+            Identifier 101
+            ModelComponent{ # ModelComponent
+                Name 'temma'
+                YRotation 1.5707963705062866
+                EmissionFactor 1.0
+                XRotation 0.0
+                ShatterColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 1.0
+                }
+                Origin{ # Vector3
+                    X 0.0
+                    Y 0.0
+                    Z 0.0
+                }
+                Transparent 1
+                DiffuseColor{ # FloatColor
+                    R 1.0
+                    G 1.0
+                    B 1.0
+                    A 0.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'MonsterEntity'
+            Identifier 103
+            EntityComponent{ # EntityComponent
+                FacingDirection 1
+                PhysicsEnabled 1
+            }
+            MonsterEntityComponent{ # MonsterEntityComponent
+                GivesExperience 1
+            }
+        }
+        Component{ # Component
+            ClassName 'EntityController'
+            Identifier 105
+            EntityControllerComponent{ # EntityControllerComponent
+                EntityId 103
+                AnimationControllerId 106
+                DefaultMoveAnimationId 107
+                RoamAreaId 0
+                DefaultMoveSpeed 250.0
+                DefaultAcceleration 800.0
+                TargetingDistance 10000.0
+                MovementBehavior 3
+            }
+        }
+        Component{ # Component
+            ClassName 'AnimationController'
+            Identifier 106
+            AnimationControllerComponent{ # AnimationControllerComponent
+                ModelId 101
+                DefaultAnimationId 0
+                SelfUpdate 0
+            }
+        }
+        Component{ # Component
+            ClassName 'KeyframeAnimation'
+            Identifier 107
+            KeyframeAnimationComponent{ # KeyframeAnimationComponent
+                ModelId 101
+                Name 'temma_runfast'
+                Repeating 1
+                SpeedMultiplier 0.699999988079071
+                Running 1
+            }
+        }
+        Component{ # Component
+            ClassName 'KeyframeAnimation'
+            Identifier 108
+            KeyframeAnimationComponent{ # KeyframeAnimationComponent
+                ModelId 101
+                Name 'temma_stand'
+                Repeating 1
+                SpeedMultiplier 0.699999988079071
+                Running 1
+            }
+        }
+        Component{ # Component
+            ClassName 'CollisionShape'
+            Identifier 109
+            ShapeComponent{ # ShapeComponent
+                Rectangle{ # Rectangle
+                    X -35.0
+                    Y 0.0
+                    Width 70.0
+                    Height 50.0
+                }
+            }
+            CollisionShapeComponent{ # CollisionShapeComponent
+                Collides 1
+                MinDepth -15.0
+                MaxDepth 15.0
+                Enabled 1
+            }
+        }
+        Component{ # Component
+            ClassName 'ParticleEmitter'
+            Identifier 113
+            ParticleEmitterComponent{ # ParticleEmitterComponent
+                ParticleId 114
+                ParticleId 115
+                ParticleId 116
+                ModelBindingId 0
+                MaxParticles 30
+                ParentEmitterId 0
+                DestroyWhenFinished 0
+                Emitter{ # ParticleEmitter
+                    Type 5
+                    BaseColor{ # FloatColor
+                        R 0.13333332538604736
+                        G 0.1666666865348816
+                        B 0.30000001192092896
+                        A 0.0
+                    }
+                    Parameter -90.0
+                    Parameter 0.0
+                    Parameter 0.0
+                    Parameter 80.0
+                    Parameter 50.0
+                    Parameter 0.0
+                    Parameter 0.0
+                    Parameter 0.10000000149011612
+                    Parameter 1.0
+                    Parameter 0.0
+                    Parameter 0.30000001192092896
+                    Parameter 0.029999999329447746
+                    Parameter 1.0
+                    Parameter 0.0
+                    Parameter 0.0
+                    HueVariance 0.0
+                    SaturationVariance 0.0
+                    LightnessVariance 0.0
+                    OriginOffset{ # Vector3
+                        X 0.0
+                        Y 30.0
+                        Z 0.0
+                    }
+                }
+                LocalSystem 0
+                Gravity{ # Vector3
+                    X 0.0
+                    Y 150.0
+                    Z 0.0
+                }
+            }
+        }
+        Component{ # Component
+            ClassName 'Particle'
+            Identifier 114
+            ParticleComponent{ # ParticleComponent
+                TextureName 'particle_fure_1'
+                Size 30.0
+            }
+        }
+        Component{ # Component
+            ClassName 'Particle'
+            Identifier 115
+            ParticleComponent{ # ParticleComponent
+                TextureName 'particle_fure_2'
+                Size 20.0
+            }
+        }
+        Component{ # Component
+            ClassName 'Particle'
+            Identifier 116
+            ParticleComponent{ # ParticleComponent
+                TextureName 'particle_fure_3'
+                Size 10.0
+            }
+        }
+    }
+    Scaling 0.5
+}

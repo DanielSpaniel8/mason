@@ -1,0 +1,252 @@
+function m_add_menu ()
+
+
+-- object type menu --
+
+skip_addition = false
+
+m_type_select_list = 0
+m_type_select_number = 1
+m_type_select_obj = 1
+
+local function ms_listu()
+    if m_type_select_list < 9 then
+        m_type_select_list = m_type_select_list +1 
+        m_type_select_number = 1
+    else
+        m_type_select_list = 0
+        m_type_select_number = 1
+    end
+end
+local function ms_listd()
+    if m_type_select_list > 0 then
+        m_type_select_list = m_type_select_list -1 
+        m_type_select_number = 1
+    else
+        m_type_select_list = 9
+        m_type_select_number = 1
+    end
+end
+local function ms_numberu()
+    m_type_select_number = m_type_select_number +1 
+    if m_type_list[m_type_select_obj +1]==""then
+        m_type_select_number = 1
+    end
+end
+local function ms_numberd()
+    if m_type_select_number > 1 then
+        m_type_select_number = m_type_select_number -1 
+    end
+end
+local function ms_delete()
+    if m_count then
+        skip_addition = true
+        m_exit = true
+        go_fish = true
+    else
+        Game.ShowNotification("no objects yet!")
+    end
+end
+local function ms_select()
+    m_exit = true
+end
+local function ms_cancel()
+    skip_addition = true
+    m_exit = true
+    Camera.ResetFocus()
+end
+
+local menu_buttons = {
+    ["listu"]  ={down_arrow,  ms_listu,   {}, Vector3.New( 100,  70)},
+    ["listd"]  ={up_arrow,    ms_listd,   {}, Vector3.New(-100,  70)},
+
+    ["numberu"]={right_arrow, ms_numberu, {}, Vector3.New( 100, -70)},
+    ["numberd"]={left_arrow,  ms_numberd, {}, Vector3.New(-100, -70)},
+
+    ["select"] ={"Done",      ms_select,  {}, Vector3.New( 220,  60)},
+    ["cancel"] ={"Cancel",    ms_cancel,  {}, Vector3.New( 220, -60)},
+    ["delete"] ={"Delete",    ms_delete,  {}, Vector3.New(-240     )},
+}
+
+m_exit = false
+Game.SetCinematicMode(true, false)
+
+while not m_exit do
+    if ms_ph ~= nil then ms_ph:destroy() end
+
+    m_type_select_obj = (100 * m_type_select_list) + m_type_select_number
+    Game.ShowNotification(m_type_list[m_type_select_obj])
+    ms_ph = Scene.CreateObject(m_type_list[m_type_select_obj], '')
+    PhysicsObject.SetEnabled(ms_ph, false)
+    CollisionShape.DisableAll(ms_ph)
+
+    ms_ph:setPosition(hero:position() + Vector3.New(0, 60))
+    Camera.FocusAtPoint(ms_ph:position()+Vector3.New(0,60), Rectangle.New(250,250,250,250))
+
+    menu_pos = hero:position()+Vector3.New(0, 65)
+
+    Button.Menu(menu_buttons, menu_pos)
+end
+
+if ms_ph ~= nil then ms_ph:destroy() end
+
+m_type_select_obj = (100 * m_type_select_list) + m_type_select_number
+m_type = m_type_list[m_type_select_obj]
+
+
+
+
+
+-- addition menu --
+ 
+if not skip_addition then
+
+    m_ph = Scene.CreateObject(m_type, "m_ph")
+    m_ph:setPosition(menu_pos)
+    CollisionShape.DisableAll(m_ph)
+    PhysicsObject.SetEnabled(m_ph, false)
+
+
+    local function ms_phu()
+        local m = Scene.Find("m_ph")
+        m:setPosition(m:position()+Vector3.New(0, 5^m_tinc))
+    end
+    local function ms_phd()
+        local m = Scene.Find("m_ph")
+        m:setPosition(m:position()+Vector3.New(0, 0- (5^m_tinc) ))
+    end
+    local function ms_phl()
+        local m = Scene.Find("m_ph")
+        m:setPosition(m:position()+Vector3.New(0- (5^m_tinc) ))
+    end
+    local function ms_phr()
+        local m = Scene.Find("m_ph")
+        m:setPosition(m:position()+Vector3.New(5^m_tinc))
+    end
+    local function ms_phf()
+        local m = Scene.Find("m_ph")
+        m:setPosition(m:position()+Vector3.New(0, 0, (5^m_tinc) / 5))
+    end
+    local function ms_phb()
+        local m = Scene.Find("m_ph")
+        m:setPosition(m:position()+Vector3.New(0, 0, 0- ((5^m_tinc) / 5)))
+    end
+
+    local function ms_phru()
+        local m = Scene.Find("m_ph")
+        m:setRotation(m:rotation() - 2^ m_tinc)
+    end
+    local function ms_phrd()
+        local m = Scene.Find("m_ph")
+        m:setRotation(m:rotation() + 2^ m_tinc)
+    end
+
+
+    local function ms_phsu()
+        local m = Scene.Find("m_ph")
+        m:setScaling(m:scaling() + (5^m_tinc) / 50)
+    end
+    local function ms_phsd()
+        local m = Scene.Find("m_ph")
+        m:setScaling(m:scaling() + 0-((5^m_tinc) / 50))
+    end
+
+    local function ms_jump_last()
+        if m_new ~= nil then
+            Scene.Find("m_ph"):setPosition(m_new:position())
+        end
+    end
+    local function ms_reset_rs()
+        local m = Scene.Find("m_ph")
+        m:setRotation(0)
+        m:setScaling(1)
+    end
+
+    local function ms_tincu()
+        if m_tinc < 5 then
+            m_tinc = m_tinc +1
+        end
+    end
+    local function ms_tincd()
+        if m_tinc > 0 then
+            m_tinc = m_tinc -1
+        end
+    end
+    local function ms_tincr()
+        m_tinc = 2
+    end
+
+    local function ms_php()
+        m_count = m_count +1
+        n = padNumber(m_count,3)
+        m_new = Scene.CreateObject(m_type, ""..n)
+        m_new:setPosition(m_ph:position())
+        m_new:setRotation(m_ph:rotation())
+        m_new:setScaling(m_ph:scaling())
+        PhysicsObject.SetEnabled(m_new, false)
+        ivn = m_area_code..n
+        IV.Set(ivn..'t', m_type_select_obj)
+        IV.SetS(ivn..'x', m_ph:position():x())
+        IV.SetS(ivn..'y', m_ph:position():y())
+        IV.SetS(ivn..'z', m_ph:position():z())
+        IV.SetS(ivn..'r', m_ph:rotation())
+        IV.SetS(ivn..'s', m_ph:scaling()*1000)
+        IV.SetS(ivn..'o', 0)
+    end
+    local function ms_phe()
+        m_place_exit = true
+        m_ph:destroy()
+    end
+
+    m_tinc = 2
+
+    m_place_exit = false
+
+    while not m_place_exit do
+
+
+        local menu_buttons  = {
+
+        ["up"]              = {up_arrow   , ms_phu, {}, Vector3.New(320,-170)},
+        ["down"]            = {down_arrow , ms_phd, {}, Vector3.New(400,-170)},
+        ["left"]            = {left_arrow , ms_phl, {}, Vector3.New(320,-100)},
+        ["right"]           = {right_arrow, ms_phr, {}, Vector3.New(400,-100)},
+        ["forward"]         = {forward_arrow, ms_phf,  {}, Vector3.New(320, -30)},
+        ["backward"]        = {backward_arrow, ms_phb,  {}, Vector3.New(400, -30)},
+
+        ["anti-clock-wise"] = {rot_acw, ms_phrd, {}, Vector3.New(320,  70)},
+        ["clock-wise"]      = {rot_cw, ms_phru, {}, Vector3.New(400,  70)},
+        ["smaller"]         = {scale_down, ms_phsd, {}, Vector3.New(320, 130)},
+        ["bigger"]          = {scale_up, ms_phsu, {}, Vector3.New(400, 130)},
+
+        ["incd"]            = {"-", ms_tincd, {}, Vector3.New(-120,120)},
+        ["incu"]            = {"+", ms_tincu, {}, Vector3.New(-40,120)},
+        ["exit"]            = {"Exit",ms_phe,{}, Vector3.New(-400,-50)},
+        ["place"]           = {"Place", ms_php,{}, Vector3.New(-400,-150)},
+
+        ["tinc"]            = {"Inc: "..m_tinc, ms_tincr, {}, Vector3.New(-200,120)},
+        ["coords"] = {
+              "x:"..Math.Floor(m_ph:position():x())..
+            "\ny:"..Math.Floor(m_ph:position():y())..
+            "\nz:"..Math.Floor(m_ph:position():z()), ms_jump_last, {}, Vector3.New(-300,80)},
+        ["rotscale"] = {"r:"..Math.Floor(m_ph:rotation()).."\ns:"..Math.Floor(m_ph:scaling()), ms_reset_rs, {}, Vector3.New(-400,105)},
+
+        }
+
+        Camera.FocusAtPoint(m_ph:position(), Rectangle.New(350,350,350,350))
+        Button.Menu(menu_buttons, m_ph:position()+Vector3.New(0,-30), 25)
+
+    end
+
+    Camera.ResetFocus()
+    Game.SetCinematicMode(false, true)
+
+else
+    if go_fish then
+        m_finder()
+    end
+end
+
+Game.SetCinematicMode(false, true)
+
+end

@@ -1,0 +1,29 @@
+# usage: [left/right;ident;droptype;amount;xpos;ypos;zpos;rot;scale]
+# add a chest object
+
+Object{
+    TemplateName : 'chest_$1',
+    Identifier : '$2',
+    Component{
+        ClassName : 'ItemDrop',
+        Identifier : 112,
+        ItemDropComponent{
+            DropEntry{
+                TemplateName : '$3',
+                ItemIdentifier : 'chest_drop_$2',
+                DropChance : 1.0,
+                MinCount : 1,
+                MaxCount : $4,
+            }
+            CanDropMultipleItems : 1,
+            CanDropDefaultItems : 0,
+        }
+    }
+    Position{
+        X : $5,
+        Y : $6,
+    }
+    Depth : $7,
+    Rotation : $8,
+    Scaling : $9,
+}

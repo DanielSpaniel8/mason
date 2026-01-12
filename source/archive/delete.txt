@@ -1,0 +1,92 @@
+local function m_finder()
+
+    local function slot_health_check()
+        Game.ShowNotification("[HC] "..m_count)
+        Program.Wait(0.5)
+        prnt = ""
+        for i = 1,m_count do
+            prnt = prnt.."/"..IV.Get(m_area_code..padNumber(i,3).."t")
+        end
+        Game.ShowNotification(prnt)
+        Program.Wait(1)
+    end
+
+    local function mf_delete()
+        deletable:destroy()
+        if found == m_count then
+            IV.Set(m_area_code..padNumber(found,3).."t", 0)
+            found = 1
+            m_count = m_count-1
+            return
+        end
+
+        for i = found, m_count do
+            suffixes = {"t","x","y","z","s","r","o"}
+            for _,v in ipairs(suffixes) do
+                IV.Set(
+                    m_area_code..padNumber(i,3)..v,
+                    IV.Get(m_area_code..padNumber(i+1,3)..v)
+                )
+            end
+        end
+        Program.Wait(0.3)
+        ms_reload()
+
+        found = 1
+    end
+    local function mf_exit()
+        mf_stop_finding = true
+        Game.SetCinematicMode(false, true)
+    end
+    local function mf_next()
+        found = found+1
+        if found > m_count then found = 1 end
+    end
+    local function mf_prev()
+        found = found-1
+        if found < 1 then found = 1 end
+    end
+
+
+    local buttons = {
+        ["delete"]={"Delete", mf_delete, {}, Vector3.New(-100)},
+        ["cancel"]={"Cancel", mf_exit,   {}, Vector3.New( 100)},
+        ["next"]  ={"Next"  , mf_next,   {}, Vector3.New( 100, -80)},
+        ["prev"]  ={"Prev"  , mf_prev,   {}, Vector3.New(-100, -80)},
+    }
+
+
+    
+    mf_stop_finding = false
+    found = 1
+
+    
+    while not mf_stop_finding and m_count>0 do
+
+        Program.Wait(0.1)
+
+        n = padNumber(found, 3)
+
+        if m_count == 0 then 
+            mf_stop_finding = true
+            Game.ShowNotification("no objs")
+        end
+
+        if Scene.Find(n) ~= nil then
+            deletable = Scene.Find(n)
+        else
+            Game.ShowNotification("not found: "..n)
+            mf_next()
+        end
+
+        Camera.FocusAtPoint(deletable:position())
+
+        Button.Menu(buttons, deletable:position(), 30)
+ 
+    end
+
+    skip_addition = true
+    m_exit = true
+    Camera.ResetFocus()
+
+end

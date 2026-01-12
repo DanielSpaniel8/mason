@@ -1,0 +1,52 @@
+# usage: [ident;target_level;spawnpoint;tap_to_enter;x_pos;y_pos;z_pos;facing_direction]
+# add a portal object to teleport players to others scenes
+# facing_direction is 0 for left, 1 for right
+
+Object{ # SceneObject
+    Identifier '$1'
+    Component{ # Component
+        ClassName 'Portal'
+        Identifier 1
+        PortalComponent{ # PortalComponent
+            DestinationSceneName '$2'
+            SpawnPointName '$3'
+            TapToEnter $4
+            TriggerShapeId 2
+        }
+    }
+    Component{ # Component
+        ClassName 'CollisionShape'
+        Identifier 2
+        ShapeComponent{ # ShapeComponent
+            Rectangle{ # Rectangle
+                X -50.0
+                Y -50.0
+                Width 50.0
+                Height 50.0
+            }
+        }
+        CollisionShapeComponent{ # CollisionShapeComponent
+            MinDepth -15.0
+            MaxDepth 50.0
+            SpecialType 2
+            Enabled 1
+        }
+    }
+    Component{
+        ClassName 'SpawnPoint'
+        Identifier 3
+        SpawnPointComponent{
+            FacingDirection $8
+            SpawnOffset{
+                 X 0
+                 Y 0
+                 Z 0
+            }
+        }
+    }
+    Position{ # Vector2
+        X $5
+        Y $6
+    }
+    Depth $7
+}
