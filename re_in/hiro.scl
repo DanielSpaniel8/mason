@@ -1,11 +1,12 @@
-Name 'hiro'
-Template{ # ObjectTemplate
-    Object{ # SceneObject
-        Identifier 'hiro'
-        Component{ # Component
+Name 'hiro'           # this version adds document symbols!
+Template{             # (that's the `hiro > hiro_controller` thing at the top)
+    Object{
+        Identifier 'hiro'  # an Object symbol is named after its Identifier
+        Component{
             ClassName 'CharController'
             Identifier 1
-            CharControllerComponent{ # CharControllerComponent
+            Label 'hiro_controller'  # a Component symbol is named after its Label
+            CharControllerComponent{
                 DefaultAnimationControllerId 117
                 RightWeaponControllerId 3
                 NormalRunSpeed 230.0
@@ -534,15 +535,123 @@ $end
         Component{ # Component
             ClassName 'Touchable'
             Identifier 130
+            Label "hiro_ontouch"
             TouchableComponent{
                 TouchRadius 20
                 OnTouch{
                     String
 $
-$source[mason/aux/ontouch.lua;]
+$source[aux/ontouch.lua;]
 $end
                     Bytes @compile
                 }
+            }
+        }
+        Component{
+            ClassName "Program"
+            Identifier 131
+            Label "slick"
+            ProgramComponent{
+                Program{
+                    String
+$
+$source[lib/slick.lua;]
+SlickAssets()
+$end
+                    Bytes @compile
+                }
+                ExecuteOnce 1
+                Enabled 1
+                Trigger 10
+            }
+        }
+        Component{
+            ClassName "Program"
+            Identifier 132
+            Label "libraries"
+            ProgramComponent{
+                Program{
+                    String
+$
+$source[lib/thread.lua;]
+$source[lib/debug.lua;]
+$source[lib/db.lua;]
+$source[lib/lni.lua;]
+$source[lib/edgetest.lua;]
+$source[lib/math.lua;]
+$source[lib/table.lua;]
+$source[lib/keys.lua;]
+$source[lib/itemvars.lua;]
+$end
+                    Bytes @compile
+                }
+                ExecuteOnce 1
+                Enabled 1
+                Trigger 10
+            }
+        }
+        Component{
+            ClassName "Program"
+            Identifier 133
+            Label "utils"
+            ProgramComponent{
+                Program{
+                    String
+$
+$source[util.lua;]
+$source[world.lua;]
+$source[settings.lua;]
+$source[list.lua;]
+$source[pin.lua;]
+$source[setup.lua;]
+$source[load.lua;]
+$source[import.lua;]
+$source[intro.lua;]
+$end
+                    Bytes @compile
+                }
+                ExecuteOnce 1
+                Enabled 1
+                Trigger 10
+            }
+        }
+        Component{
+            ClassName "Program"
+            Identifier 134
+            Label "menus"
+            ProgramComponent{
+                Program{
+                    String
+$
+$source[main.lua;]
+$source[select.lua;]
+$source[add.lua;]
+$source[finder.lua;]
+$source[cheats.lua;]
+$source[teleport.lua;]
+$end
+                    Bytes @compile
+                }
+                ExecuteOnce 1
+                Enabled 1
+                Trigger 10
+            }
+        }
+        Component{
+            ClassName "Program"
+            Identifier 135
+            Label "init"
+            ProgramComponent{
+                Program{
+                    String
+$
+$source[init.lua;]
+$end
+                    Bytes @compile
+                }
+                ExecuteOnce 1
+                Enabled 1
+                Trigger 10
             }
         }
         Position{ # Vector2
@@ -561,36 +670,35 @@ $end
         OnLoad{
             String
 $
-$source[lib/slick.lua;]
-$source[lib/debug.lua;]
-$source[lib/db.lua;]
-$source[lib/lni.lua;]
-$source[lib/edgetest.lua;]
-$source[lib/thread.lua;]
-$source[lib/math.lua;]
-$source[lib/table.lua;]
-$source[lib/keys.lua;]
-$source[lib/itemvars.lua;]
+--source[lib/thread.lua;]
+--source[lib/debug.lua;]
+--source[lib/db.lua;]
+--source[lib/lni.lua;]
+--source[lib/edgetest.lua;]
+--source[lib/math.lua;]
+--source[lib/table.lua;]
+--source[lib/keys.lua;]
+--source[lib/itemvars.lua;]
 
-$source[mason/util.lua;]
-$source[mason/world.lua;]
-$source[mason/settings.lua;]
-$source[mason/list.lua;]
-$source[mason/pin.lua;]
+--source[util.lua;]
+--source[world.lua;]
+--source[settings.lua;]
+--source[list.lua;]
+--source[pin.lua;]
 
-$source[mason/setup.lua;]
-$source[mason/load.lua;]
-$source[mason/import.lua;]
-$source[mason/intro.lua;]
+--source[setup.lua;]
+--source[load.lua;]
+--source[import.lua;]
+--source[intro.lua;]
 
-$source[mason/main.lua;]
-$source[mason/select.lua;]
-$source[mason/add.lua;]
-$source[mason/finder.lua;]
-$source[mason/cheats.lua;]
-$source[mason/teleport.lua;]
+--source[main.lua;]
+--source[select.lua;]
+--source[add.lua;]
+--source[finder.lua;]
+--source[cheats.lua;]
+--source[teleport.lua;]
 
-$source[mason/init.lua;]
+--source[init.lua;]
 $end
             Bytes @compile
         }

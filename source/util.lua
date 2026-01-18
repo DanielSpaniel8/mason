@@ -8,6 +8,15 @@ function Util.Pad(i)
     return string.format("%03d", i)
 end
 
+function Util.Split(str, delimiter)
+    delimiter = delimiter or " "
+    local r = {}
+    for m in (str .. delimiter):gmatch("(.-)" .. delimiter) do
+        table.insert(r, m)
+    end
+    return r
+end
+
 ---check if an entity type is problematic, e.g. shoots fireballs all the time
 ---@param type string
 ---@return boolean

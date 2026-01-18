@@ -221,7 +221,6 @@ L.types = {
                 { "dwarf", "Dwarf" },
                 { "npc_shopkeeper", "Npc Shop Keeper" },
                 { "npc_healer", "Npc Healer" },
-                { "npc_healer_cast", "Npc Healer Cast" },
                 { "npc_male1_standing", "Npc Male1 Standing" },
                 { "npc_male_stopping_template", "Npc Male Stopping Template" },
                 { "npc_male_walking_template", "Npc Male Walking Template" },
@@ -255,6 +254,7 @@ L.types = {
                 { "skelly_weapon_sword", "Skelly Weapon Sword" },
                 { "skeleton_sword", "Skeleton Sword" },
                 { "skelly_sword", "Skelly Sword" },
+                { "npc_healer_cast", "Npc Healer Cast" },
                 { "dragonkin_sword", "Dragonkin Sword" },
                 { "dragonkin_fireball", "Dragonkin Fireball" },
                 { "club_projectile", "Club Projectile" },
@@ -899,6 +899,22 @@ L.naughty_list = {
     "boss_death_explosion_nodmg",
     "summonedSkeleton", ]]
     "woodkeep_boss2",
+}
+
+L.text_types = {
+    "signpost",
+    "signpost_blank",
+    "npc_elf",
+    "npc_oldman",
+    "king",
+    "golden_knight",
+    "dwarf",
+    "npc_shopkeeper",
+    "npc_healer",
+    "npc_male1_standing",
+    "npc_male_stopping_template",
+    "npc_male_walking_template",
+    "npc_sitting",
 }
 
 L.tele_list = {

@@ -2,7 +2,8 @@
 - text for signs, npcs and overlay texts
 - add pin system
 show last five types in the main menu
-make the font smaller for buttons
+- make the font smaller for buttons
+make walking npcs stay close to where you placed them
 add world screen with :
     all objects menu
     - [x] reload scene (keep hiro's position when reloading scene)
@@ -41,7 +42,8 @@ add fuzzy finder for objects and maybe for other stuff
 
 # objects to add
 - add the bosses
-- add elf lady and selma
+- [x] add elf lady and selma
+add the redhead npc from cairnwood
 add wasteland trees
 add simple glow
 add overlay text
@@ -63,8 +65,9 @@ LNI clipboard for all objs
 M.Load should handle loading the world file and settings the world_name options
 
 # bugs
-black screen after getting knocked out by the first corruptor
+- [x] black screen after getting knocked out by the first corruptor
 finder sometimes freezes the system
+finder currently doesn't allow selecting objects
 fix the thing where buttons appear breifly at 0-0 before being positioned, temp fix by setting them hidden until positioning time
 - [x] fix hall of trials bug: fixed by removing icecastle.scl from game_common, might cause issues with missing objects types
 - [x] deleting objects in finder sometimes doesn't work, and can cause a freeze

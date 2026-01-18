@@ -1,39 +1,45 @@
 Log("start of init", "init", "init.lua")
 local hero = Scene.Find("hero")
-SLICKASSETS = SLICKASSETS or { "hiro.scl" }
-SlickAssets()
-Log("set up slick")
 
 fs.mkdir("/ExternalFiles/mason")
 Log("made mason dir")
 
 Opts.Init()
 Log("initialized options")
--- db("world_name", "")
--- db("state")
--- db.state("resume_pos", false)
--- db.state("inf_mana", false)
--- db.state("immune", false)
--- db.state("show_coords", false)
-db("test2", nil)
-if db.world_name == nil then
-    db.world_name = ""
-end
-if db.state == nil then
-    db.state = {}
-end
-if db.state.resume_pos == nil then
-    db.state.resume_pos = false
-end
-if db.state.inf_mana == nil then
-    db.state.inf_mana = false
-end
-if db.state.immune == nil then
-    db.state.immune = false
-end
-if db.state.show_coords == nil then
-    db.state.show_coords = false
-end
+db("world_name", "")
+db("state")
+db("pins")
+db.pins = {
+    "bush",
+    "pot",
+    "torch",
+    "tree",
+    "elf",
+    "selma",
+}
+Pin.Setup()
+db.state("resume_pos", false)
+db.state("inf_mana", false)
+db.state("immune", false)
+db.state("show_coords", false)
+-- if db.world_name == nil then
+--     db.world_name = ""
+-- end
+-- if db.state == nil then
+--     db.state = {}
+-- end
+-- if db.state.resume_pos == nil then
+--     db.state.resume_pos = false
+-- end
+-- if db.state.inf_mana == nil then
+--     db.state.inf_mana = false
+-- end
+-- if db.state.immune == nil then
+--     db.state.immune = false
+-- end
+-- if db.state.show_coords == nil then
+--     db.state.show_coords = false
+-- end
 Log("initialized db")
 
 if db.world_name == "" then
@@ -110,10 +116,13 @@ if Character.HasFlag("mason_unlock_selma") then
 end
 Log("selma test done")
 
-Game._SetCinematicMode = Game.SetCinematicMode
----@diagnostic disable-next-line: duplicate-set-field
-function Game.SetCinematicMode(enabled, animate)
-    M.busy = enabled
-    Game._SetCinematicMode(enabled, animate)
+-- this check prevents Game._SetCinematicMode being set to the patched Game.SetCinematicMode
+if Game._SetCinematicMode == nil then
+    Game._SetCinematicMode = Game.SetCinematicMode
+    ---@diagnostic disable-next-line: duplicate-set-field
+    function Game.SetCinematicMode(enabled, animate)
+        M.busy = enabled
+        Game._SetCinematicMode(enabled, animate)
+    end
+    Log("set up cine function")
 end
-Log("set up cine function")

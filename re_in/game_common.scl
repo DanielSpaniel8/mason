@@ -1,3 +1,5 @@
+# edited:
+#   signpost, signpost_blank (to add self.text)
 Name : 'game_common'
 Template{
     Object{
@@ -1538,7 +1540,7 @@ Template{
                     String : $
 local self = ...;
 
-self["texts"] ={"Hi! I'm sign."}
+self.texts = {}
 $end
                     Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x006\x00\x00\x00local self = ...;\r\n\r\nself["texts"] ={"Hi! I\'m sign."}\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x03\x06\x00\x00\x00%\x00\x00\x01J\x00\x80\x00\x81@\x00\x00b@\x80\x00\t@\x00\x80\x1e\x00\x80\x00\x02\x00\x00\x00\x04\x06\x00\x00\x00texts\x00\x04\x0e\x00\x00\x00Hi! I\'m sign.\x00\x00\x00\x00\x00\x06\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00'
                 }
@@ -1554,6 +1556,9 @@ $end
                     String : $
 local self = ...;
 
+local texts = self.texts
+if #texts <= 0 then return end
+
 local wobbleAnimation = 105;
 local normalAnimation = 110;
 
@@ -1562,7 +1567,7 @@ AnimationController.BlendToAnimation(self, wobbleAnimation);
 
 Program.Wait(0.25);
 
-local text = self["texts"][Math.RandomInt(1,#self["texts"])];
+local text = texts[Math.RandomInt(1, #texts)]
 
 local bubble = ShowTextBubble(self:identifier().."_bubble", self:position() + Vector3.New(20, 100, 0), text);
 
@@ -1738,7 +1743,7 @@ Template{
                     String : $
 local self = ...;
 
-self["texts"] ={"Elder's house"}
+self.texts = {}
 $end
                     Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x006\x00\x00\x00local self = ...;\r\n\r\nself["texts"] ={"Elder\'s house"}\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x03\x06\x00\x00\x00%\x00\x00\x01J\x00\x80\x00\x81@\x00\x00b@\x80\x00\t@\x00\x80\x1e\x00\x80\x00\x02\x00\x00\x00\x04\x06\x00\x00\x00texts\x00\x04\x0e\x00\x00\x00Elder\'s house\x00\x00\x00\x00\x00\x06\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00'
                 }
@@ -1754,6 +1759,9 @@ $end
                     String : $
 local self = ...;
 
+local texts = self.texts
+if #texts <= 0 then return end
+
 local wobbleAnimation = 105;
 local normalAnimation = 110;
 
@@ -1762,7 +1770,7 @@ AnimationController.BlendToAnimation(self, wobbleAnimation);
 
 Program.Wait(0.25);
 
-local text = self["texts"][Math.RandomInt(1,#self["texts"])];
+local text = texts[Math.RandomInt(1, #texts)]
 
 local bubble = ShowTextBubble(self:identifier().."_bubble", self:position() + Vector3.New(20, 70, 0), text);
 

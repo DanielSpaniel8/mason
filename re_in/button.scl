@@ -5,7 +5,7 @@ Program{
 $
 $source[lib/button.lua;]
 $end
-    Bytes @comp
+    Bytes @compile
 }
 
 Template{
@@ -15,7 +15,7 @@ Template{
             String
 $
 local self = ...
-while self.child_complete == nil do
+while self.child_complete == nil do -- we wait for this flag because it's the last to be set so the others are bound to be set as well
     Program.Wait(0.01)
 end
 while not self.close do
@@ -69,7 +69,7 @@ for _, button in pairs(self.buttons) do
 end
 self.complete = true
 $end
-            Bytes @comp
+            Bytes @compile
         }
     }
     Scaling 1
@@ -121,6 +121,9 @@ if self.func then
     if (not parent.persist) or (self.closer) then
         parent.close = true
     end
+    if not self.hold_for_child and not parent.hold_for_child then
+        parent.child_complete = true
+    end
     if self.args ~= nil then
         self.func(unpack(self.args))
         parent.child_complete = true
@@ -132,7 +135,7 @@ elseif self.closer then
     parent.close = true
 end
 $end
-                    Bytes @comp
+                    Bytes @compile
                 }
             }
         }
@@ -173,6 +176,9 @@ local parent = self.parent
 if self.func then
     if (not parent.persist) or (self.closer) then
         parent.close = true
+    end
+    if not self.hold_for_child and not parent.hold_for_child then
+        parent.child_complete = true
     end
     if self.args ~= nil then
         self.func(unpack(self.args))
@@ -233,8 +239,11 @@ local self = ...
 local parent = self.parent
 self.ready = true
 if self.func then
-    if (not parent.persist) or (self.closer) then
+    if (not parent.persist) or (self.closer) and not self.hold_for_child then
         parent.close = true
+    end
+    if not self.hold_for_child and not parent.hold_for_child then
+        parent.child_complete = true
     end
     if self.args ~= nil then
         self.func(unpack(self.args))

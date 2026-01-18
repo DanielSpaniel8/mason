@@ -20,6 +20,7 @@ function M.Main()
         { "Objects", { 0.75, 0.10 }, M.Select, "objects" },
         { "Entities", { 0.75, 0.25 }, M.Select, "entities" },
         { "GroundMeshes", { 0.75, 0.40 }, M.Select, "groundmeshes" },
+        { "Pinboard", { 0.75, 0.55 }, Pin.Menu },
 
         { "Finder", { 0.22, 0.10 }, M.Finder },
         { "Worlds", { 0.05, 0.10 }, World.Select },

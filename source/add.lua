@@ -9,7 +9,6 @@ function M.Add(type, state, selection_state, last_menu)
             position = M.focus,
             rotation = 0,
             scaling = 1,
-            text = "",
         }
     end
     if selection_state == nil then
@@ -21,6 +20,7 @@ function M.Add(type, state, selection_state, last_menu)
     end
     M.focus = state.position
 
+    ---@class SceneObject
     local placeholder
     if Util.IsNaughty(type) then
         placeholder = Scene.CreateObject("powershard", "placeholder")
@@ -39,7 +39,13 @@ function M.Add(type, state, selection_state, last_menu)
     placeholder:setPosition(state.position)
     placeholder:setRotation(state.rotation)
     placeholder:setScaling(state.scaling)
-    placeholder.text = 
+    if table.find(L.text_types, type) then
+        if state.text ~= nil then
+            placeholder.text = state.text
+        else
+            placeholder.text = ""
+        end
+    end
 
     local step_exponent = 2
     local screen = 1
@@ -121,9 +127,14 @@ function M.Add(type, state, selection_state, last_menu)
     local function allways_active_toggle()
         always_active_enabled = not always_active_enabled
     end
+    local function set_text()
+        local uin = Keys("Set Text for " .. type)
+        local text_list = Util.Split(uin, "::")
+        placeholder.texts = text_list
+    end
 
     local function place()
-        World.Add({
+        local obj_def = {
             type = type,
             position = { M.focus:x(), M.focus:y(), M.focus:z() },
             scaling = placeholder:scaling(),
@@ -132,7 +143,11 @@ function M.Add(type, state, selection_state, last_menu)
             collision = collision_enabled,
             physics = physics_enabled,
             always_active = always_active_enabled,
-        })
+        }
+        if placeholder.texts ~= nil then
+            obj_def["texts"] = placeholder.texts
+        end
+        World.Add(obj_def)
     end
 
     local function back()
@@ -141,7 +156,7 @@ function M.Add(type, state, selection_state, last_menu)
         if last_menu ~= nil then
             last_menu()
         else
-            M.Select(selection_state.category, selection_state.list, selection_state.num)
+            M.Select(selection_state.category, selection_state.list, selection_state.num, false)
         end
     end
 
@@ -208,6 +223,9 @@ function M.Add(type, state, selection_state, last_menu)
                 { "Back", { 0.02, 0.72 }, main },
                 { "X", { 0.02, 0.85 }, exit },
             }
+            if placeholder.text ~= nil then
+                table.insert(buttons, { "Set Text", { 0.65, 0.65 }, set_text, hold_for_child = true })
+            end
         end
 
         Program.Wait(0.01)

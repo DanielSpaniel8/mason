@@ -834,6 +834,65 @@ Template{
 Template{
     Object{ # SceneObject
         Identifier 'npc_elf'
+        Component{  ## Component
+            ClassName "CollisionShape"
+            Identifier 126
+            ShapeComponent{  ## ShapeComponent
+                Rectangle{  ## Rectangle
+                    X -45.0
+                    Y -35.0
+                    Width 90.0
+                    Height 135.0
+                }
+            }
+            CollisionShapeComponent{  ## CollisionShapeComponent
+                MinDepth -100.0
+                MaxDepth 100.0
+                OnCollide{  ## Program
+                    String
+$
+local self, target = ...;
+
+local texts = self.texts
+if target:identifier() == "hero" and EntityController.IsIdle(self) and self.text ~= "" then
+    if #texts <= 0 then return end
+    local bubble = ShowTextBubble(self:identifier().."_bubble", self:position() + Vector3.New(0, 20, 0), self.text);
+        
+    local time = 0;
+    local interval = 0.01;
+    while time < 2 do
+        bubble:setPosition(self:position() + Vector3.New(0, 40, 0));
+        Program.Wait(interval);
+        time = time + interval;
+    end
+        
+    HideTextBubble(bubble:identifier());
+end
+
+                    $end
+                    Bytes "\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\x99\x00\x00\x00local self, target = ...;\r\n\r\nif target:identifier() == \"hero\" and EntityController.IsIdle(self) then\r\n\tEntityController.PerformAction(self, 133);\r\nend\r\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x05\x11\x00\x00\x00%\x00\x80\x01\x8b\x00\xc0\x00\x9c\x80\x00\x01\x17@@\x01\x16\x80\x02\x80\x85\x80\x00\x00\x86\xc0@\x01\xc0\x00\x00\x00\x9c\x80\x00\x01\x9a\x00\x00\x00\x16\x00\x01\x80\x85\x80\x00\x00\x86\x00A\x01\xc0\x00\x00\x00\x01A\x01\x00\x9c@\x80\x01\x1e\x00\x80\x00\x06\x00\x00\x00\x04\x0b\x00\x00\x00identifier\x00\x04\x05\x00\x00\x00hero\x00\x04\x11\x00\x00\x00EntityController\x00\x04\x07\x00\x00\x00IsIdle\x00\x04\x0e\x00\x00\x00PerformAction\x00\x03\x00\x00\x00\x00\x00\xa0`@\x00\x00\x00\x00\x11\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x05\x00\x00\x00\x02\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x10\x00\x00\x00\x07\x00\x00\x00target\x00\x01\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00"
+                }
+                Enabled 1
+            }
+        }
+        Component{  ## Component
+            ClassName "Program"
+            Identifier 4
+            ProgramComponent{  ## ProgramComponent
+                ExecuteOnce 1
+                Program{  ## Program
+                    String
+$
+local self = ...;
+
+self.texts = {}
+$end
+                    Bytes "\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\xef\x00\x00\x00local self = ...;\r\n\r\nself[\"texts\"] = {\r\n\t\"It's so dark in here.\", \r\n\t\"Be careful.\", \r\n\t\"I hope you will be alright.\", \r\n\t\"There is no Error in this game.\",\r\n\t\"It's so dark in here.\", \r\n\t\"Be careful.\", \r\n\t\"I hope you will be alright.\" \r\n};\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\t\x0c\x00\x00\x00%\x00\x00\x01J\x00\x80\x03\x81@\x00\x00\xc1\x80\x00\x00\x01\xc1\x00\x00A\x01\x01\x00\x81A\x00\x00\xc1\x81\x00\x00\x01\xc2\x00\x00b@\x80\x03\t@\x00\x80\x1e\x00\x80\x00\x05\x00\x00\x00\x04\x06\x00\x00\x00texts\x00\x04\x16\x00\x00\x00It's so dark in here.\x00\x04\x0c\x00\x00\x00Be careful.\x00\x04\x1c\x00\x00\x00I hope you will be alright.\x00\x04 \x00\x00\x00There is no Error in this game.\x00\x00\x00\x00\x00\x0c\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x05\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x08\x00\x00\x00\t\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x01\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x0b\x00\x00\x00\x00\x00\x00\x00"
+                }
+                Enabled 1
+                Trigger 10
+            }
+        }
         Component{ # Component
             ClassName 'MonsterEntity'
             Identifier 107

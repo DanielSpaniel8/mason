@@ -19,8 +19,12 @@ function Button.Menu(buttons, depth, opts)
     opts = opts or {}
     opts.persist = opts.persist or false
     opts.static = opts.static or false
-    if opts.hold == nil then opts.hold = true end
-    if opts.hold_for_child == nil then opts.hold_for_child = false end
+    if opts.hold == nil then
+        opts.hold = true
+    end
+    if opts.hold_for_child == nil then
+        opts.hold_for_child = false
+    end
     opts.pos = opts.pos or Scene.Find("hero"):position()
     opts.radius = opts.radius or 25
 
@@ -42,6 +46,7 @@ function Button.Menu(buttons, depth, opts)
     menu:setPosition(opts.pos)
     menu.persist = opts.persist
     menu.static = opts.static
+    menu.hold_for_child = opts.hold_for_child
     menu.buttons = {}
     menu.menu_depth = depth
     menu.close = false
@@ -103,6 +108,7 @@ function Button.Menu(buttons, depth, opts)
             button.args = args
         end
         button.closer = button_def.closer or false
+        button.hold_for_child = button_def.hold_for_child or false
         button.parent = menu
         button:setScaling(0.1)
         Touchable.SetTouchRadius(button, radius)
@@ -115,10 +121,8 @@ function Button.Menu(buttons, depth, opts)
         end
     end
 
-    if opts.hold_for_child then
-        while not menu.child_complete do
-            Program.Wait(0.01)
-        end
+    while not menu.child_complete do
+        Program.Wait(0.01)
     end
 
     return menu

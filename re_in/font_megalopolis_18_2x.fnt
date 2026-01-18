@@ -10,10 +10,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.5
         Y 0.0
-        Width 9.0
-        Height 12.5
+        Width 7.2
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.0
@@ -27,10 +27,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 10.0
-        Height 12.5
+        Width 8.0
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.080078125
         Y 0.0
@@ -44,10 +44,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 9.5
-        Height 12.5
+        Width 7.6
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.16015625
         Y 0.0
@@ -61,10 +61,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 11.5
-        Height 12.5
+        Width 9.2
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.240234375
         Y 0.0
@@ -78,10 +78,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 10.0
-        Height 12.5
+        Width 8.0
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.3203125
         Y 0.0
@@ -95,10 +95,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 10.5
-        Height 12.5
+        Width 8.4
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.400390625
         Y 0.0
@@ -112,10 +112,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.5
         Y 0.0
-        Width 9.5
-        Height 12.5
+        Width 7.6
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.48046875
         Y 0.0
@@ -129,10 +129,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 11.5
-        Height 12.5
+        Width 9.2
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.560546875
         Y 0.0
@@ -146,10 +146,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 10.5
-        Height 12.5
+        Width 8.4
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.640625
         Y 0.0
@@ -163,10 +163,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 11.0
-        Height 12.5
+        Width 8.8
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.720703125
         Y 0.0
@@ -180,10 +180,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 12.5
-        Height 12.5
+        Width 10.0
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.80078125
         Y 0.0
@@ -197,10 +197,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 11.5
-        Height 12.5
+        Width 9.2
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.880859375
         Y 0.0
@@ -214,10 +214,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 10.5
-        Height 12.5
+        Width 8.4
+        Height 10.0
     }
-    HorizAdvance 11
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.08203125
@@ -231,10 +231,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 11.5
-        Height 12.5
+        Width 9.2
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.080078125
         Y 0.08203125
@@ -248,10 +248,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 9.5
-        Height 12.5
+        Width 7.6
+        Height 10.0
     }
-    HorizAdvance 11
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.16015625
         Y 0.08203125
@@ -265,10 +265,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 9.0
-        Height 12.5
+        Width 7.2
+        Height 10.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.240234375
         Y 0.08203125
@@ -282,10 +282,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 11.5
-        Height 12.5
+        Width 9.2
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.3203125
         Y 0.08203125
@@ -299,10 +299,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 11.5
-        Height 12.5
+        Width 9.2
+        Height 10.0
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.400390625
         Y 0.08203125
@@ -316,10 +316,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 4.5
-        Height 12.5
+        Width 3.6
+        Height 10.0
     }
-    HorizAdvance 7
+    HorizAdvance 5
     TextureBounds{ # Rectangle
         X 0.48046875
         Y 0.08203125
@@ -333,10 +333,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 8.0
-        Height 12.5
+        Width 6.4
+        Height 10.0
     }
-    HorizAdvance 9
+    HorizAdvance 7
     TextureBounds{ # Rectangle
         X 0.560546875
         Y 0.08203125
@@ -350,10 +350,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 12.5
-        Height 12.5
+        Width 10.0
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.640625
         Y 0.08203125
@@ -367,10 +367,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 9.5
-        Height 12.5
+        Width 7.6
+        Height 10.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.720703125
         Y 0.08203125
@@ -384,10 +384,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y -0.5
-        Width 13.5
-        Height 13.0
+        Width 10.8
+        Height 10.4
     }
-    HorizAdvance 16
+    HorizAdvance 12
     TextureBounds{ # Rectangle
         X 0.80078125
         Y 0.08203125
@@ -401,10 +401,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 11.0
-        Height 12.5
+        Width 8.8
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.880859375
         Y 0.08203125
@@ -418,10 +418,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 12.5
-        Height 12.5
+        Width 10.0
+        Height 10.0
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.1640625
@@ -435,10 +435,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 11.0
-        Height 12.5
+        Width 8.8
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.080078125
         Y 0.1640625
@@ -452,10 +452,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y -3.5
-        Width 12.5
-        Height 16.0
+        Width 10.0
+        Height 12.8
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.16015625
         Y 0.1640625
@@ -469,10 +469,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 12.0
-        Height 12.5
+        Width 9.6
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.240234375
         Y 0.1640625
@@ -486,10 +486,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 10.0
-        Height 12.5
+        Width 8.0
+        Height 10.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.3203125
         Y 0.1640625
@@ -503,10 +503,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 10.0
-        Height 12.5
+        Width 8.0
+        Height 10.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.400390625
         Y 0.1640625
@@ -520,10 +520,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 11.0
-        Height 12.5
+        Width 8.8
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.48046875
         Y 0.1640625
@@ -537,10 +537,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 12.0
-        Height 12.5
+        Width 9.6
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.560546875
         Y 0.1640625
@@ -554,10 +554,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 20.0
-        Height 12.5
+        Width 16.0
+        Height 10.0
     }
-    HorizAdvance 21
+    HorizAdvance 16
     TextureBounds{ # Rectangle
         X 0.640625
         Y 0.1640625
@@ -571,10 +571,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X -0.5
         Y 0.0
-        Width 13.5
-        Height 12.5
+        Width 10.8
+        Height 10.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.720703125
         Y 0.1640625
@@ -588,10 +588,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X -0.5
         Y 0.0
-        Width 13.5
-        Height 12.5
+        Width 10.8
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.80078125
         Y 0.1640625
@@ -605,10 +605,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 10.5
-        Height 12.5
+        Width 8.4
+        Height 10.0
     }
-    HorizAdvance 11
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.880859375
         Y 0.1640625
@@ -622,10 +622,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 11.0
-        Height 10.0
+        Width 8.8
+        Height 8.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.24609375
@@ -639,10 +639,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 12.0
-        Height 15.0
+        Width 9.6
+        Height 12.0
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.080078125
         Y 0.24609375
@@ -656,10 +656,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 10.0
-        Height 10.5
+        Width 8.0
+        Height 8.4
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.16015625
         Y 0.24609375
@@ -673,10 +673,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 12.5
-        Height 15.0
+        Width 10.0
+        Height 12.0
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.240234375
         Y 0.24609375
@@ -690,10 +690,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 10.5
-        Height 10.5
+        Width 8.4
+        Height 8.4
     }
-    HorizAdvance 11
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.3203125
         Y 0.24609375
@@ -707,10 +707,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 10.0
-        Height 15.0
+        Width 8.0
+        Height 12.0
     }
-    HorizAdvance 9
+    HorizAdvance 7
     TextureBounds{ # Rectangle
         X 0.400390625
         Y 0.24609375
@@ -724,10 +724,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y -5.5
-        Width 12.5
-        Height 15.5
+        Width 10.0
+        Height 12.4
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.48046875
         Y 0.24609375
@@ -741,10 +741,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 11.5
-        Height 15.0
+        Width 9.2
+        Height 12.0
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.560546875
         Y 0.24609375
@@ -758,10 +758,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 5.0
-        Height 15.5
+        Width 4.0
+        Height 12.4
     }
-    HorizAdvance 7
+    HorizAdvance 5
     TextureBounds{ # Rectangle
         X 0.640625
         Y 0.24609375
@@ -775,10 +775,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y -5.5
-        Width 5.0
-        Height 21.0
+        Width 4.0
+        Height 16.8
     }
-    HorizAdvance 7
+    HorizAdvance 5
     TextureBounds{ # Rectangle
         X 0.720703125
         Y 0.24609375
@@ -792,10 +792,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y -0.5
-        Width 13.0
-        Height 15.5
+        Width 10.4
+        Height 12.4
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.80078125
         Y 0.24609375
@@ -809,10 +809,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 5.0
-        Height 15.0
+        Width 4.0
+        Height 12.0
     }
-    HorizAdvance 7
+    HorizAdvance 5
     TextureBounds{ # Rectangle
         X 0.880859375
         Y 0.24609375
@@ -826,10 +826,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 18.5
-        Height 10.0
+        Width 14.8
+        Height 8.0
     }
-    HorizAdvance 21
+    HorizAdvance 16
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.328125
@@ -843,10 +843,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 11.5
-        Height 10.0
+        Width 9.2
+        Height 8.0
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.080078125
         Y 0.328125
@@ -860,10 +860,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 12.5
-        Height 10.0
+        Width 10.0
+        Height 8.0
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.16015625
         Y 0.328125
@@ -877,10 +877,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y -5.5
-        Width 12.0
-        Height 15.5
+        Width 9.6
+        Height 12.4
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.240234375
         Y 0.328125
@@ -894,10 +894,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y -5.5
-        Width 12.5
-        Height 15.5
+        Width 10.0
+        Height 12.4
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.3203125
         Y 0.328125
@@ -911,10 +911,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 9.0
-        Height 10.0
+        Width 7.2
+        Height 8.0
     }
-    HorizAdvance 9
+    HorizAdvance 7
     TextureBounds{ # Rectangle
         X 0.400390625
         Y 0.328125
@@ -928,10 +928,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 9.5
-        Height 10.0
+        Width 7.6
+        Height 8.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.48046875
         Y 0.328125
@@ -945,10 +945,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 9.5
-        Height 12.5
+        Width 7.6
+        Height 10.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.560546875
         Y 0.328125
@@ -962,10 +962,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 11.5
-        Height 10.0
+        Width 9.2
+        Height 8.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.640625
         Y 0.328125
@@ -979,10 +979,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 11.5
-        Height 10.0
+        Width 9.2
+        Height 8.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.720703125
         Y 0.328125
@@ -996,10 +996,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 16.0
-        Height 10.5
+        Width 12.8
+        Height 8.4
     }
-    HorizAdvance 18
+    HorizAdvance 14
     TextureBounds{ # Rectangle
         X 0.80078125
         Y 0.328125
@@ -1013,10 +1013,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X -0.5
         Y -0.5
-        Width 13.0
-        Height 10.5
+        Width 10.4
+        Height 8.4
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.880859375
         Y 0.328125
@@ -1030,10 +1030,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X -4.0
         Y -5.5
-        Width 14.5
-        Height 15.5
+        Width 11.6
+        Height 12.4
     }
-    HorizAdvance 11
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.41015625
@@ -1047,10 +1047,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 10.5
-        Height 9.5
+        Width 8.4
+        Height 7.6
     }
-    HorizAdvance 11
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.080078125
         Y 0.41015625
@@ -1064,10 +1064,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y -1.5
-        Width 9.5
-        Height 16.0
+        Width 7.6
+        Height 12.8
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.16015625
         Y 0.41015625
@@ -1081,10 +1081,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 5.5
-        Height 10.0
+        Width 4.4
+        Height 8.0
     }
-    HorizAdvance 6
+    HorizAdvance 4
     TextureBounds{ # Rectangle
         X 0.240234375
         Y 0.41015625
@@ -1098,10 +1098,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 3.5
-        Width 6.0
-        Height 3.0
+        Width 4.8
+        Height 2.4
     }
-    HorizAdvance 7
+    HorizAdvance 5
     TextureBounds{ # Rectangle
         X 0.3203125
         Y 0.41015625
@@ -1115,10 +1115,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y -0.5
-        Width 8.5
-        Height 13.0
+        Width 6.8
+        Height 10.4
     }
-    HorizAdvance 9
+    HorizAdvance 7
     TextureBounds{ # Rectangle
         X 0.400390625
         Y 0.41015625
@@ -1132,10 +1132,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y -2.0
-        Width 5.0
-        Height 6.0
+        Width 4.0
+        Height 4.8
     }
-    HorizAdvance 5
+    HorizAdvance 4
     TextureBounds{ # Rectangle
         X 0.48046875
         Y 0.41015625
@@ -1149,10 +1149,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 5.5
-        Height 4.5
+        Width 4.4
+        Height 3.6
     }
-    HorizAdvance 6
+    HorizAdvance 4
     TextureBounds{ # Rectangle
         X 0.560546875
         Y 0.41015625
@@ -1166,10 +1166,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y -4.5
-        Width 7.5
-        Height 19.0
+        Width 6.0
+        Height 15.2
     }
-    HorizAdvance 8
+    HorizAdvance 6
     TextureBounds{ # Rectangle
         X 0.640625
         Y 0.41015625
@@ -1183,10 +1183,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y -4.5
-        Width 7.5
-        Height 19.0
+        Width 6.0
+        Height 15.2
     }
-    HorizAdvance 8
+    HorizAdvance 6
     TextureBounds{ # Rectangle
         X 0.720703125
         Y 0.41015625
@@ -1200,10 +1200,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 5.0
-        Height 14.0
+        Width 4.0
+        Height 11.2
     }
-    HorizAdvance 6
+    HorizAdvance 4
     TextureBounds{ # Rectangle
         X 0.80078125
         Y 0.41015625
@@ -1217,10 +1217,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 9.5
-        Height 14.0
+        Width 7.6
+        Height 11.2
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.880859375
         Y 0.41015625
@@ -1234,10 +1234,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 10.0
-        Height 10.0
+        Width 8.0
+        Height 8.0
     }
-    HorizAdvance 11
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.4921875
@@ -1251,10 +1251,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 15.0
-        Height 12.5
+        Width 12.0
+        Height 10.0
     }
-    HorizAdvance 16
+    HorizAdvance 12
     TextureBounds{ # Rectangle
         X 0.080078125
         Y 0.4921875
@@ -1268,10 +1268,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 7.0
-        Width 2.5
-        Height 5.5
+        Width 2.0
+        Height 4.4
     }
-    HorizAdvance 5
+    HorizAdvance 4
     TextureBounds{ # Rectangle
         X 0.16015625
         Y 0.4921875
@@ -1285,10 +1285,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 6.5
-        Width 6.5
-        Height 6.0
+        Width 5.2
+        Height 4.8
     }
-    HorizAdvance 8
+    HorizAdvance 6
     TextureBounds{ # Rectangle
         X 0.240234375
         Y 0.4921875
@@ -1302,10 +1302,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y -2.5
-        Width 13.5
-        Height 2.0
+        Width 10.8
+        Height 1.6
     }
-    HorizAdvance 14
+    HorizAdvance 11
     TextureBounds{ # Rectangle
         X 0.3203125
         Y 0.4921875
@@ -1319,10 +1319,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.5
-        Width 10.0
-        Height 8.5
+        Width 8.0
+        Height 6.8
     }
-    HorizAdvance 11
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.400390625
         Y 0.4921875
@@ -1336,10 +1336,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 11.5
-        Height 12.5
+        Width 9.2
+        Height 10.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.48046875
         Y 0.4921875
@@ -1353,10 +1353,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y -4.0
-        Width 6.5
-        Height 18.5
+        Width 5.2
+        Height 14.8
     }
-    HorizAdvance 8
+    HorizAdvance 6
     TextureBounds{ # Rectangle
         X 0.560546875
         Y 0.4921875
@@ -1370,10 +1370,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y -4.0
-        Width 6.5
-        Height 18.5
+        Width 5.2
+        Height 14.8
     }
-    HorizAdvance 8
+    HorizAdvance 6
     TextureBounds{ # Rectangle
         X 0.640625
         Y 0.4921875
@@ -1387,10 +1387,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y -4.5
-        Width 7.0
-        Height 18.5
+        Width 5.6
+        Height 14.8
     }
-    HorizAdvance 7
+    HorizAdvance 5
     TextureBounds{ # Rectangle
         X 0.720703125
         Y 0.4921875
@@ -1404,10 +1404,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y -4.5
-        Width 7.0
-        Height 18.5
+        Width 5.6
+        Height 14.8
     }
-    HorizAdvance 7
+    HorizAdvance 5
     TextureBounds{ # Rectangle
         X 0.80078125
         Y 0.4921875
@@ -1421,10 +1421,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 9.0
-        Height 10.0
+        Width 7.2
+        Height 8.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.880859375
         Y 0.4921875
@@ -1438,10 +1438,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.5
         Y 0.0
-        Width 9.0
-        Height 10.0
+        Width 7.2
+        Height 8.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.57421875
@@ -1455,10 +1455,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 7.0
-        Width 6.5
-        Height 5.5
+        Width 5.2
+        Height 4.4
     }
-    HorizAdvance 9
+    HorizAdvance 7
     TextureBounds{ # Rectangle
         X 0.080078125
         Y 0.57421875
@@ -1475,7 +1475,7 @@ Glyph{ # Font_Glyph
         Width 0.0
         Height 0.0
     }
-    HorizAdvance 5
+    HorizAdvance 4
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.0
@@ -1489,10 +1489,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 1.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.16015625
         Y 0.57421875
@@ -1506,10 +1506,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.240234375
         Y 0.57421875
@@ -1523,10 +1523,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 12
+    HorizAdvance 9
     TextureBounds{ # Rectangle
         X 0.3203125
         Y 0.57421875
@@ -1540,10 +1540,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.400390625
         Y 0.57421875
@@ -1557,10 +1557,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 15
+    HorizAdvance 12
     TextureBounds{ # Rectangle
         X 0.48046875
         Y 0.57421875
@@ -1574,10 +1574,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 11
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.560546875
         Y 0.57421875
@@ -1591,10 +1591,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.640625
         Y 0.57421875
@@ -1608,10 +1608,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 10
+    HorizAdvance 8
     TextureBounds{ # Rectangle
         X 0.720703125
         Y 0.57421875
@@ -1625,10 +1625,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 18
+    HorizAdvance 14
     TextureBounds{ # Rectangle
         X 0.80078125
         Y 0.57421875
@@ -1642,10 +1642,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X 0.0
         Y 0.0
-        Width 30
-        Height 30
+        Width 24.0
+        Height 24.0
     }
-    HorizAdvance 13
+    HorizAdvance 10
     TextureBounds{ # Rectangle
         X 0.880859375
         Y 0.57421875
@@ -1659,10 +1659,10 @@ Glyph{ # Font_Glyph
     DrawBounds{ # Rectangle
         X -0.5
         Y 0.0
-        Width 8.0
-        Height 15.0
+        Width 6.4
+        Height 12.0
     }
-    HorizAdvance 8
+    HorizAdvance 6
     TextureBounds{ # Rectangle
         X 0.0
         Y 0.65625

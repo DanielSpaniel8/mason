@@ -52,8 +52,8 @@ function M.Load(world)
                     obj:setAlwaysActive(true)
                 end
 
-                if obj_def.text ~= nil then
-                    obj.text = obj_def.text
+                if obj_def.texts ~= nil then
+                    obj.texts = obj_def.texts
                 end
 
                 obj.mason = true
