@@ -156,7 +156,12 @@ end
 function World.Options()
     local complete = false
 
-    local function reload(scene_name)
+    local function reload_world()
+        World.Load(M.world_name)
+        M.Load(M.world)
+    end
+
+    local function reload_scene(scene_name)
         db.state.resume_pos = true
         local pos = Scene.Find("hero"):position()
         M.scene.resume_pos = { pos:x(), pos:y(), pos:z() }
@@ -233,11 +238,11 @@ function World.Options()
         { "Mason World: " .. M.world_name, { 0.05, 0.10 } },
         -- { "Copy FR Templates",                { .05, .35 }, copy_fr },
         -- { "Copy Mason Parser",                { .05, .45 }, copy_mason },
-        { "Reload World", { 0.05, 0.25 }, M.Load, M.world },
+        { "Reload World", { 0.05, 0.25 }, reload_world },
         { "Objects: " .. #M.objs, { 0.25, 0.90 } },
 
         { "Swordigo Scene: " .. M.scene_name, { 0.55, 0.10 } },
-        { "Reload Scene", { 0.55, 0.25 }, reload, M.scene_name },
+        { "Reload Scene", { 0.55, 0.25 }, reload_scene, M.scene_name },
         { "Edited Scenes: " .. edited_scenes, { 0.55, 0.90 } },
 
         { "Back", { 0.02, 0.77 }, back },

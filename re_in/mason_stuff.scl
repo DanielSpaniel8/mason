@@ -392,6 +392,18 @@ Template{
                 Text ''
             }
         }
+        OnLoad{
+            String
+$
+local self = ...
+while self.texts == nil do
+    Program.Wait(0.1)
+end
+if #self.texts <= 0 then return end
+OverlayText.SetText(self, self.texts[1])
+$end
+            Bytes @compile
+        }
     }
     Scaling 1
 }

@@ -1,3 +1,4 @@
+# add custom text to sign_left and sign_right
 Name 'plains_stuff'
 Template{ # ObjectTemplate
     Object{ # SceneObject
@@ -3054,128 +3055,420 @@ $end
     Scaling 1.0
 }
 
-Template{ # ObjectTemplate
-    Object{ # SceneObject
-        Identifier 'sign_left'
-        Component{ # Component
-            ClassName 'Shadow'
-            Identifier 1
-            ShadowComponent{ # ShadowComponent
-                WidthRadius 20.0
-                DepthRadius 20.0
-                Offset{ # Vector3
-                    X 0.0
-                    Y 0.0
-                    Z 0.0
+Template{
+    Object{
+        Identifier : 'sign_left'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'signpost_left'
+                YRotation : 0.0
+                EmissionFactor : 0.4000000059604645
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
                 }
             }
         }
-        Component{ # Component
-            ClassName 'Model'
-            Identifier 101
-            ModelComponent{ # ModelComponent
-                Name 'signpost_left'
-                YRotation 0.0
-                EmissionFactor 0.30000001192092896
-                XRotation 0.0
-                ShatterColor{ # FloatColor
-                    R 1.0
-                    G 1.0
-                    B 1.0
-                    A 1.0
+        Component{
+            ClassName : 'EntityController'
+            Identifier : 103
+            EntityControllerComponent{
+                EntityId : 107
+                AnimationControllerId : 104
+                DefaultMoveAnimationId : 110
+                RoamAreaId : 0
+                DefaultMoveSpeed : 0.0
+                DefaultAcceleration : 16000.0
+                TargetingDistance : 0.0
+                MovementBehavior : 1
+            }
+        }
+        Component{
+            ClassName : 'AnimationController'
+            Identifier : 104
+            AnimationControllerComponent{
+                ModelId : 101
+                DefaultAnimationId : 0
+                SelfUpdate : 0
+            }
+        }
+        Component{
+            ClassName : 'KeyframeAnimation'
+            Identifier : 105
+            KeyframeAnimationComponent{
+                ModelId : 101
+                Name : 'signpost_wobble'
+                Repeating : 1
+                SpeedMultiplier : 1.0
+                Running : 1
+            }
+        }
+        Component{
+            ClassName : 'MonsterEntity'
+            Identifier : 107
+            EntityComponent{
+                FacingDirection : 1
+                PhysicsEnabled : 0
+            }
+            MonsterEntityComponent{
+                OnKill{
                 }
-                Origin{ # Vector3
-                    X 0.0
-                    Y 0.0
-                    Z 0.0
+                OnHurt{
                 }
-                Transparent 0
-                DiffuseColor{ # FloatColor
-                    R 1.0
-                    G 1.0
-                    B 1.0
-                    A 1.0
+                GivesExperience : 1
+                DefaultDeathAnimation : 1
+            }
+        }
+        Component{
+            ClassName : 'KeyframeAnimation'
+            Identifier : 110
+            KeyframeAnimationComponent{
+                ModelId : 101
+                Name : 'signpost_normal'
+                Repeating : 1
+                SpeedMultiplier : 0.30000001192092896
+                Running : 1
+            }
+        }
+        Component{
+            ClassName : 'Program'
+            Identifier : 111
+            ProgramComponent{
+                ExecuteOnce : 1
+                Program{
+                    String : $
+local self = ...;
+
+self.texts = {}
+$end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x006\x00\x00\x00local self = ...;\r\n\r\nself["texts"] ={"Elder\'s house"}\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x03\x06\x00\x00\x00%\x00\x00\x01J\x00\x80\x00\x81@\x00\x00b@\x80\x00\t@\x00\x80\x1e\x00\x80\x00\x02\x00\x00\x00\x04\x06\x00\x00\x00texts\x00\x04\x0e\x00\x00\x00Elder\'s house\x00\x00\x00\x00\x00\x06\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00'
+                }
+                Enabled : 1
+                Trigger : 10
+            }
+        }
+        Component{
+            ClassName : 'EntityAction'
+            Identifier : 112
+            EntityActionComponent{
+                OnActivate{
+                    String : $
+local self = ...;
+
+local texts = self.texts
+if #texts <= 0 then return end
+
+local wobbleAnimation = 105;
+local normalAnimation = 110;
+
+KeyframeAnimation.SetCurrentTime(self, wobbleAnimation, 0.4);
+AnimationController.BlendToAnimation(self, wobbleAnimation);
+
+Program.Wait(0.25);
+
+local text = texts[Math.RandomInt(1, #texts)]
+
+local bubble = ShowTextBubble(self:identifier().."_bubble", self:position() + Vector3.New(20, 70, 0), text);
+
+Program.Wait(0.25);
+
+KeyframeAnimation.SetCurrentTime(self, normalAnimation, 0.4);
+AnimationController.BlendToAnimation(self, normalAnimation);
+
+-- Program.Wait(3.0);
+-- Moved to collision end
+-- HideTextBubble(bubble:identifier());
+
+$end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\x8c\x02\x00\x00local self = ...;\r\n\r\nlocal wobbleAnimation = 105;\r\nlocal normalAnimation = 110;\r\n\r\nKeyframeAnimation.SetCurrentTime(self, wobbleAnimation, 0.4);\r\nAnimationController.BlendToAnimation(self, wobbleAnimation);\r\n\r\nProgram.Wait(0.25);\r\n\r\nlocal text = self["texts"][Math.RandomInt(1,#self["texts"])];\r\n\r\nlocal bubble = ShowTextBubble(self:identifier().."_bubble", self:position() + Vector3.New(20, 70, 0), text);\r\n\r\nProgram.Wait(0.25);\r\n\r\nKeyframeAnimation.SetCurrentTime(self, normalAnimation, 0.4);\r\nAnimationController.BlendToAnimation(self, normalAnimation);\r\n\r\n-- Program.Wait(3.0);\r\n-- Moved to collision end\r\n-- HideTextBubble(bubble:identifier());\r\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x0b:\x00\x00\x00%\x00\x00\x01A\x00\x00\x00\x81@\x00\x00\xc5\x80\x00\x00\xc6\xc0\xc0\x01\x00\x01\x00\x00@\x01\x80\x00\x81\x01\x01\x00\xdc@\x00\x02\xc5@\x01\x00\xc6\x80\xc1\x01\x00\x01\x00\x00@\x01\x80\x00\xdc@\x80\x01\xc5\xc0\x01\x00\xc6\x00\xc2\x01\x01A\x02\x00\xdc@\x00\x01\xc6\x80B\x00\x05\xc1\x02\x00\x06\x01C\x02AA\x03\x00\x86\x81B\x00\x94\x01\x00\x03\x1c\x81\x80\x01\xc6\x00\x81\x01\x05\x81\x03\x00K\xc1C\x00\\\x81\x00\x01\x81\x01\x04\x00U\x81\x81\x02\x8bAD\x00\x9c\x81\x00\x01\xc5\x81\x04\x00\xc6\xc1\xc4\x03\x01\x02\x05\x00AB\x05\x00\x81\x82\x05\x00\xdc\x81\x00\x02\x8c\xc1\x01\x03\xc0\x01\x80\x01\x1c\x81\x00\x02E\xc1\x01\x00F\x01\xc2\x02\x81A\x02\x00\\A\x00\x01E\x81\x00\x00F\xc1\xc0\x02\x80\x01\x00\x00\xc0\x01\x00\x01\x01\x02\x01\x00\\A\x00\x02EA\x01\x00F\x81\xc1\x02\x80\x01\x00\x00\xc0\x01\x00\x01\\A\x80\x01\x1e\x00\x80\x00\x17\x00\x00\x00\x03\x00\x00\x00\x00\x00@Z@\x03\x00\x00\x00\x00\x00\x80[@\x04\x12\x00\x00\x00KeyframeAnimation\x00\x04\x0f\x00\x00\x00SetCurrentTime\x00\x03\x9a\x99\x99\x99\x99\x99\xd9?\x04\x14\x00\x00\x00AnimationController\x00\x04\x11\x00\x00\x00BlendToAnimation\x00\x04\x08\x00\x00\x00Program\x00\x04\x05\x00\x00\x00Wait\x00\x03\x00\x00\x00\x00\x00\x00\xd0?\x04\x06\x00\x00\x00texts\x00\x04\x05\x00\x00\x00Math\x00\x04\n\x00\x00\x00RandomInt\x00\x03\x00\x00\x00\x00\x00\x00\xf0?\x04\x0f\x00\x00\x00ShowTextBubble\x00\x04\x0b\x00\x00\x00identifier\x00\x04\x08\x00\x00\x00_bubble\x00\x04\t\x00\x00\x00position\x00\x04\x08\x00\x00\x00Vector3\x00\x04\x04\x00\x00\x00New\x00\x03\x00\x00\x00\x00\x00\x004@\x03\x00\x00\x00\x00\x00\x80Q@\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00:\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\x0f\x00\x00\x00\x0f\x00\x00\x00\x0f\x00\x00\x00\x0f\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x009\x00\x00\x00\x10\x00\x00\x00wobbleAnimation\x00\x02\x00\x00\x009\x00\x00\x00\x10\x00\x00\x00normalAnimation\x00\x03\x00\x00\x009\x00\x00\x00\x05\x00\x00\x00text\x00\x1a\x00\x00\x009\x00\x00\x00\x07\x00\x00\x00bubble\x00*\x00\x00\x009\x00\x00\x00\x00\x00\x00\x00'
                 }
             }
         }
-        Position{ # Vector2
-            X 0.0
-            Y 0.0
+        Component{
+            ClassName : 'CollisionShape'
+            Identifier : 113
+            ShapeComponent{
+                Rectangle{
+                    X : -150.0
+                    Y : 0.0
+                    Width : 300.0
+                    Height : 150.0
+                }
+            }
+            CollisionShapeComponent{
+                MinDepth : -150.0
+                MaxDepth : 150.0
+                OnCollide{
+                    String : $
+local self, target = ...;
+
+if target:identifier() == "hero" and EntityController.IsIdle(self) then
+
+    EntityController.PerformAction(self, 112);
+
+end
+
+$end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\x9d\x00\x00\x00local self, target = ...;\r\n\r\nif target:identifier() == "hero" and EntityController.IsIdle(self) then\r\n\r\n\tEntityController.PerformAction(self, 112);\r\n\r\nend\r\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x05\x11\x00\x00\x00%\x00\x80\x01\x8b\x00\xc0\x00\x9c\x80\x00\x01\x17@@\x01\x16\x80\x02\x80\x85\x80\x00\x00\x86\xc0@\x01\xc0\x00\x00\x00\x9c\x80\x00\x01\x9a\x00\x00\x00\x16\x00\x01\x80\x85\x80\x00\x00\x86\x00A\x01\xc0\x00\x00\x00\x01A\x01\x00\x9c@\x80\x01\x1e\x00\x80\x00\x06\x00\x00\x00\x04\x0b\x00\x00\x00identifier\x00\x04\x05\x00\x00\x00hero\x00\x04\x11\x00\x00\x00EntityController\x00\x04\x07\x00\x00\x00IsIdle\x00\x04\x0e\x00\x00\x00PerformAction\x00\x03\x00\x00\x00\x00\x00\x00\\@\x00\x00\x00\x00\x11\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x07\x00\x00\x00\x02\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x10\x00\x00\x00\x07\x00\x00\x00target\x00\x01\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00'
+                }
+                OnCollisionEnd{
+                    String : $
+local self, target = ...;
+
+while not EntityController.IsIdle(self) do
+    Program.Wait(0.05);
+end
+
+if target:identifier() == "hero" then
+    HideTextBubble(self:identifier().."_bubble");
+end
+$end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\xc1\x00\x00\x00local self, target = ...;\r\n\r\nwhile not EntityController.IsIdle(self) do\r\n\tProgram.Wait(0.05);\r\nend\r\n\r\nif target:identifier() == "hero" then\r\n\tHideTextBubble(self:identifier().."_bubble");\r\nend\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x05\x17\x00\x00\x00%\x00\x80\x01\x85\x00\x00\x00\x86@@\x01\xc0\x00\x00\x00\x9c\x80\x00\x01\x9a@\x00\x00\x16\x00\x01\x80\x85\x80\x00\x00\x86\xc0@\x01\xc1\x00\x01\x00\x9c@\x00\x01\x16\x00\xfd\x7f\x8b@\xc1\x00\x9c\x80\x00\x01\x17\x80A\x01\x16@\x01\x80\x85\xc0\x01\x00\xcb@A\x00\xdc\x80\x00\x01\x01\x01\x02\x00\xd5\x00\x81\x01\x9c@\x00\x01\x1e\x00\x80\x00\t\x00\x00\x00\x04\x11\x00\x00\x00EntityController\x00\x04\x07\x00\x00\x00IsIdle\x00\x04\x08\x00\x00\x00Program\x00\x04\x05\x00\x00\x00Wait\x00\x03\x9a\x99\x99\x99\x99\x99\xa9?\x04\x0b\x00\x00\x00identifier\x00\x04\x05\x00\x00\x00hero\x00\x04\x0f\x00\x00\x00HideTextBubble\x00\x04\x08\x00\x00\x00_bubble\x00\x00\x00\x00\x00\x17\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\t\x00\x00\x00\x02\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x16\x00\x00\x00\x07\x00\x00\x00target\x00\x01\x00\x00\x00\x16\x00\x00\x00\x00\x00\x00\x00'
+                }
+                Enabled : 1
+            }
         }
-        Depth 0.0
-        Rotation 0.0
-        Scaling 1.0
-        LocalAabb{ # Rectangle
-            X 0.0
-            Y 0.0
-            Width 0.0
-            Height 0.0
+        Position{
+            X : 0.0
+            Y : 0.0
         }
-        Hidden 0
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : -150.0
+            Y : 0.0
+            Width : 300.0
+            Height : 150.0
+        }
+        Hidden : 0
     }
-    Scaling 1.0
+    Scaling : 0.699999988079071
 }
 
-Template{ # ObjectTemplate
-    Object{ # SceneObject
-        Identifier 'sign_right'
-        Component{ # Component
-            ClassName 'Shadow'
-            Identifier 1
-            ShadowComponent{ # ShadowComponent
-                WidthRadius 20.0
-                DepthRadius 20.0
-                Offset{ # Vector3
-                    X 0.0
-                    Y 0.0
-                    Z 0.0
+Template{
+    Object{
+        Identifier : 'sign_right'
+        Component{
+            ClassName : 'Model'
+            Identifier : 101
+            ModelComponent{
+                Name : 'signpost_right'
+                YRotation : 0.0
+                EmissionFactor : 0.4000000059604645
+                XRotation : 0.0
+                ShatterColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
+                }
+                Origin{
+                    X : 0.0
+                    Y : 0.0
+                    Z : 0.0
+                }
+                Transparent : 0
+                DiffuseColor{
+                    R : 1.0
+                    G : 1.0
+                    B : 1.0
+                    A : 1.0
                 }
             }
         }
-        Component{ # Component
-            ClassName 'Model'
-            Identifier 101
-            ModelComponent{ # ModelComponent
-                Name 'signpost_right'
-                YRotation 0.0
-                EmissionFactor 0.30000001192092896
-                XRotation 0.0
-                ShatterColor{ # FloatColor
-                    R 1.0
-                    G 1.0
-                    B 1.0
-                    A 1.0
+        Component{
+            ClassName : 'EntityController'
+            Identifier : 103
+            EntityControllerComponent{
+                EntityId : 107
+                AnimationControllerId : 104
+                DefaultMoveAnimationId : 110
+                RoamAreaId : 0
+                DefaultMoveSpeed : 0.0
+                DefaultAcceleration : 16000.0
+                TargetingDistance : 0.0
+                MovementBehavior : 1
+            }
+        }
+        Component{
+            ClassName : 'AnimationController'
+            Identifier : 104
+            AnimationControllerComponent{
+                ModelId : 101
+                DefaultAnimationId : 0
+                SelfUpdate : 0
+            }
+        }
+        Component{
+            ClassName : 'KeyframeAnimation'
+            Identifier : 105
+            KeyframeAnimationComponent{
+                ModelId : 101
+                Name : 'signpost_wobble'
+                Repeating : 1
+                SpeedMultiplier : 1.0
+                Running : 1
+            }
+        }
+        Component{
+            ClassName : 'MonsterEntity'
+            Identifier : 107
+            EntityComponent{
+                FacingDirection : 1
+                PhysicsEnabled : 0
+            }
+            MonsterEntityComponent{
+                OnKill{
                 }
-                Origin{ # Vector3
-                    X 0.0
-                    Y 0.0
-                    Z 0.0
+                OnHurt{
                 }
-                Transparent 0
-                DiffuseColor{ # FloatColor
-                    R 1.0
-                    G 1.0
-                    B 1.0
-                    A 1.0
+                GivesExperience : 1
+                DefaultDeathAnimation : 1
+            }
+        }
+        Component{
+            ClassName : 'KeyframeAnimation'
+            Identifier : 110
+            KeyframeAnimationComponent{
+                ModelId : 101
+                Name : 'signpost_normal'
+                Repeating : 1
+                SpeedMultiplier : 0.30000001192092896
+                Running : 1
+            }
+        }
+        Component{
+            ClassName : 'Program'
+            Identifier : 111
+            ProgramComponent{
+                ExecuteOnce : 1
+                Program{
+                    String : $
+local self = ...;
+
+self.texts = {}
+$end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x006\x00\x00\x00local self = ...;\r\n\r\nself["texts"] ={"Elder\'s house"}\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x03\x06\x00\x00\x00%\x00\x00\x01J\x00\x80\x00\x81@\x00\x00b@\x80\x00\t@\x00\x80\x1e\x00\x80\x00\x02\x00\x00\x00\x04\x06\x00\x00\x00texts\x00\x04\x0e\x00\x00\x00Elder\'s house\x00\x00\x00\x00\x00\x06\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00'
+                }
+                Enabled : 1
+                Trigger : 10
+            }
+        }
+        Component{
+            ClassName : 'EntityAction'
+            Identifier : 112
+            EntityActionComponent{
+                OnActivate{
+                    String : $
+local self = ...;
+
+local texts = self.texts
+if #texts <= 0 then return end
+
+local wobbleAnimation = 105;
+local normalAnimation = 110;
+
+KeyframeAnimation.SetCurrentTime(self, wobbleAnimation, 0.4);
+AnimationController.BlendToAnimation(self, wobbleAnimation);
+
+Program.Wait(0.25);
+
+local text = texts[Math.RandomInt(1, #texts)]
+
+local bubble = ShowTextBubble(self:identifier().."_bubble", self:position() + Vector3.New(20, 70, 0), text);
+
+Program.Wait(0.25);
+
+KeyframeAnimation.SetCurrentTime(self, normalAnimation, 0.4);
+AnimationController.BlendToAnimation(self, normalAnimation);
+
+-- Program.Wait(3.0);
+-- Moved to collision end
+-- HideTextBubble(bubble:identifier());
+
+$end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\x8c\x02\x00\x00local self = ...;\r\n\r\nlocal wobbleAnimation = 105;\r\nlocal normalAnimation = 110;\r\n\r\nKeyframeAnimation.SetCurrentTime(self, wobbleAnimation, 0.4);\r\nAnimationController.BlendToAnimation(self, wobbleAnimation);\r\n\r\nProgram.Wait(0.25);\r\n\r\nlocal text = self["texts"][Math.RandomInt(1,#self["texts"])];\r\n\r\nlocal bubble = ShowTextBubble(self:identifier().."_bubble", self:position() + Vector3.New(20, 70, 0), text);\r\n\r\nProgram.Wait(0.25);\r\n\r\nKeyframeAnimation.SetCurrentTime(self, normalAnimation, 0.4);\r\nAnimationController.BlendToAnimation(self, normalAnimation);\r\n\r\n-- Program.Wait(3.0);\r\n-- Moved to collision end\r\n-- HideTextBubble(bubble:identifier());\r\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x0b:\x00\x00\x00%\x00\x00\x01A\x00\x00\x00\x81@\x00\x00\xc5\x80\x00\x00\xc6\xc0\xc0\x01\x00\x01\x00\x00@\x01\x80\x00\x81\x01\x01\x00\xdc@\x00\x02\xc5@\x01\x00\xc6\x80\xc1\x01\x00\x01\x00\x00@\x01\x80\x00\xdc@\x80\x01\xc5\xc0\x01\x00\xc6\x00\xc2\x01\x01A\x02\x00\xdc@\x00\x01\xc6\x80B\x00\x05\xc1\x02\x00\x06\x01C\x02AA\x03\x00\x86\x81B\x00\x94\x01\x00\x03\x1c\x81\x80\x01\xc6\x00\x81\x01\x05\x81\x03\x00K\xc1C\x00\\\x81\x00\x01\x81\x01\x04\x00U\x81\x81\x02\x8bAD\x00\x9c\x81\x00\x01\xc5\x81\x04\x00\xc6\xc1\xc4\x03\x01\x02\x05\x00AB\x05\x00\x81\x82\x05\x00\xdc\x81\x00\x02\x8c\xc1\x01\x03\xc0\x01\x80\x01\x1c\x81\x00\x02E\xc1\x01\x00F\x01\xc2\x02\x81A\x02\x00\\A\x00\x01E\x81\x00\x00F\xc1\xc0\x02\x80\x01\x00\x00\xc0\x01\x00\x01\x01\x02\x01\x00\\A\x00\x02EA\x01\x00F\x81\xc1\x02\x80\x01\x00\x00\xc0\x01\x00\x01\\A\x80\x01\x1e\x00\x80\x00\x17\x00\x00\x00\x03\x00\x00\x00\x00\x00@Z@\x03\x00\x00\x00\x00\x00\x80[@\x04\x12\x00\x00\x00KeyframeAnimation\x00\x04\x0f\x00\x00\x00SetCurrentTime\x00\x03\x9a\x99\x99\x99\x99\x99\xd9?\x04\x14\x00\x00\x00AnimationController\x00\x04\x11\x00\x00\x00BlendToAnimation\x00\x04\x08\x00\x00\x00Program\x00\x04\x05\x00\x00\x00Wait\x00\x03\x00\x00\x00\x00\x00\x00\xd0?\x04\x06\x00\x00\x00texts\x00\x04\x05\x00\x00\x00Math\x00\x04\n\x00\x00\x00RandomInt\x00\x03\x00\x00\x00\x00\x00\x00\xf0?\x04\x0f\x00\x00\x00ShowTextBubble\x00\x04\x0b\x00\x00\x00identifier\x00\x04\x08\x00\x00\x00_bubble\x00\x04\t\x00\x00\x00position\x00\x04\x08\x00\x00\x00Vector3\x00\x04\x04\x00\x00\x00New\x00\x03\x00\x00\x00\x00\x00\x004@\x03\x00\x00\x00\x00\x00\x80Q@\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00:\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\t\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\r\x00\x00\x00\x0f\x00\x00\x00\x0f\x00\x00\x00\x0f\x00\x00\x00\x0f\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x11\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x12\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x009\x00\x00\x00\x10\x00\x00\x00wobbleAnimation\x00\x02\x00\x00\x009\x00\x00\x00\x10\x00\x00\x00normalAnimation\x00\x03\x00\x00\x009\x00\x00\x00\x05\x00\x00\x00text\x00\x1a\x00\x00\x009\x00\x00\x00\x07\x00\x00\x00bubble\x00*\x00\x00\x009\x00\x00\x00\x00\x00\x00\x00'
                 }
             }
         }
-        Position{ # Vector2
-            X 0.0
-            Y 0.0
+        Component{
+            ClassName : 'CollisionShape'
+            Identifier : 113
+            ShapeComponent{
+                Rectangle{
+                    X : -150.0
+                    Y : 0.0
+                    Width : 300.0
+                    Height : 150.0
+                }
+            }
+            CollisionShapeComponent{
+                MinDepth : -150.0
+                MaxDepth : 150.0
+                OnCollide{
+                    String : $
+local self, target = ...;
+
+if target:identifier() == "hero" and EntityController.IsIdle(self) then
+
+    EntityController.PerformAction(self, 112);
+
+end
+
+$end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\x9d\x00\x00\x00local self, target = ...;\r\n\r\nif target:identifier() == "hero" and EntityController.IsIdle(self) then\r\n\r\n\tEntityController.PerformAction(self, 112);\r\n\r\nend\r\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x05\x11\x00\x00\x00%\x00\x80\x01\x8b\x00\xc0\x00\x9c\x80\x00\x01\x17@@\x01\x16\x80\x02\x80\x85\x80\x00\x00\x86\xc0@\x01\xc0\x00\x00\x00\x9c\x80\x00\x01\x9a\x00\x00\x00\x16\x00\x01\x80\x85\x80\x00\x00\x86\x00A\x01\xc0\x00\x00\x00\x01A\x01\x00\x9c@\x80\x01\x1e\x00\x80\x00\x06\x00\x00\x00\x04\x0b\x00\x00\x00identifier\x00\x04\x05\x00\x00\x00hero\x00\x04\x11\x00\x00\x00EntityController\x00\x04\x07\x00\x00\x00IsIdle\x00\x04\x0e\x00\x00\x00PerformAction\x00\x03\x00\x00\x00\x00\x00\x00\\@\x00\x00\x00\x00\x11\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x05\x00\x00\x00\x07\x00\x00\x00\x02\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x10\x00\x00\x00\x07\x00\x00\x00target\x00\x01\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00'
+                }
+                OnCollisionEnd{
+                    String : $
+local self, target = ...;
+
+while not EntityController.IsIdle(self) do
+    Program.Wait(0.05);
+end
+
+if target:identifier() == "hero" then
+    HideTextBubble(self:identifier().."_bubble");
+end
+$end
+                    Bytes : '\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00\xc1\x00\x00\x00local self, target = ...;\r\n\r\nwhile not EntityController.IsIdle(self) do\r\n\tProgram.Wait(0.05);\r\nend\r\n\r\nif target:identifier() == "hero" then\r\n\tHideTextBubble(self:identifier().."_bubble");\r\nend\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x05\x17\x00\x00\x00%\x00\x80\x01\x85\x00\x00\x00\x86@@\x01\xc0\x00\x00\x00\x9c\x80\x00\x01\x9a@\x00\x00\x16\x00\x01\x80\x85\x80\x00\x00\x86\xc0@\x01\xc1\x00\x01\x00\x9c@\x00\x01\x16\x00\xfd\x7f\x8b@\xc1\x00\x9c\x80\x00\x01\x17\x80A\x01\x16@\x01\x80\x85\xc0\x01\x00\xcb@A\x00\xdc\x80\x00\x01\x01\x01\x02\x00\xd5\x00\x81\x01\x9c@\x00\x01\x1e\x00\x80\x00\t\x00\x00\x00\x04\x11\x00\x00\x00EntityController\x00\x04\x07\x00\x00\x00IsIdle\x00\x04\x08\x00\x00\x00Program\x00\x04\x05\x00\x00\x00Wait\x00\x03\x9a\x99\x99\x99\x99\x99\xa9?\x04\x0b\x00\x00\x00identifier\x00\x04\x05\x00\x00\x00hero\x00\x04\x0f\x00\x00\x00HideTextBubble\x00\x04\x08\x00\x00\x00_bubble\x00\x00\x00\x00\x00\x17\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x07\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\t\x00\x00\x00\x02\x00\x00\x00\x05\x00\x00\x00self\x00\x01\x00\x00\x00\x16\x00\x00\x00\x07\x00\x00\x00target\x00\x01\x00\x00\x00\x16\x00\x00\x00\x00\x00\x00\x00'
+                }
+                Enabled : 1
+            }
         }
-        Depth 0.0
-        Rotation 0.0
-        Scaling 1.0
-        LocalAabb{ # Rectangle
-            X 0.0
-            Y 0.0
-            Width 0.0
-            Height 0.0
+        Position{
+            X : 0.0
+            Y : 0.0
         }
-        Hidden 0
+        Depth : 0.0
+        Rotation : 0.0
+        Scaling : 1.0
+        LocalAabb{
+            X : -150.0
+            Y : 0.0
+            Width : 300.0
+            Height : 150.0
+        }
+        Hidden : 0
     }
-    Scaling 1.0
+    Scaling : 0.699999988079071
 }
 
 Template{ # ObjectTemplate

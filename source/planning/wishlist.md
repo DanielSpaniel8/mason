@@ -8,6 +8,7 @@ add world screen with :
     all objects menu
     - [x] reload scene (keep hiro's position when reloading scene)
     - [x] reload mason
+    - [x] reload world option in world menu should reload the world file from disk
 use icon from grove_corpse.pod
 fix falling platform and box respawn and add falling platforms back
 settings option for black bgs in menus

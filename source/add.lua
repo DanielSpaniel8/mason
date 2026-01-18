@@ -24,6 +24,8 @@ function M.Add(type, state, selection_state, last_menu)
     local placeholder
     if Util.IsNaughty(type) then
         placeholder = Scene.CreateObject("powershard", "placeholder")
+    elseif type == "overlaytext" then
+        placeholder = Scene.CreateObject("npc_healer_cast", "placeholder")
     else
         placeholder = Scene.CreateObject(type, "placeholder")
     end
@@ -129,8 +131,12 @@ function M.Add(type, state, selection_state, last_menu)
     end
     local function set_text()
         local uin = Keys("Set Text for " .. type)
-        local text_list = Util.Split(uin, "::")
-        placeholder.texts = text_list
+        if type == "overlaytext" then
+            placeholder.texts = { uin }
+        else
+            local text_list = Util.Split(uin, "::")
+            placeholder.texts = text_list
+        end
     end
 
     local function place()

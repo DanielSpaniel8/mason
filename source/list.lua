@@ -209,6 +209,12 @@ L.types = {
                 { "pushingblock", "Pushing Block" },
             },
         },
+        {
+            name = "Special",
+            items = {
+                { "overlaytext", "Overlay Text" },
+            },
+        },
     },
     entities = {
         {
@@ -902,8 +908,11 @@ L.naughty_list = {
 }
 
 L.text_types = {
+    "overlaytext",
     "signpost",
     "signpost_blank",
+    "sign_left",
+    "sign_right",
     "npc_elf",
     "npc_oldman",
     "king",

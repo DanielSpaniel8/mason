@@ -180,6 +180,7 @@ $end
     }
     Scaling : 1.0
 }
+
 Template{
     Object{
         Identifier : 'collect_mana'
@@ -1642,6 +1643,7 @@ $end
     }
     Scaling : 1.0
 }
+
 Template{
     Object{
         Identifier : 'signpost_blank'
