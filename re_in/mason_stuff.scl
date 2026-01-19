@@ -21,6 +21,42 @@ Template{
 
 Template{
     Object{
+        Identifier 'worklight'
+        Component{
+            ClassName 'Light'
+            Identifier 1
+            LightComponent{
+                Type 3
+                Intensity 0.5
+                Color{ R 1 G 1 B 1 A 1 }
+                LinearAttenuation 0.0
+                QuadraticAttenuation 0.005
+                Offset{  ## Vector3
+                    X 0.0
+                    Y 30.0
+                    Z 0.0
+                }
+                Radius 1000.0
+            }
+        }
+        OnLoad{
+            String
+$
+local self = ...
+while true do
+    self:setPosition(M.focus)
+    Program.Wait(0.05)
+    self:setHidden(not M.busy)
+end
+$end
+            Bytes @compile
+        }
+    }
+    Scaling 1
+}
+
+Template{
+    Object{
         Identifier 'finder_marker'
         Component{
             ClassName 'Touchable'
@@ -280,26 +316,32 @@ Template{
 
 Template{
     Object{
-        Identifier : 'touchme'
+        Identifier : 'escape'
         Component{
             ClassName : 'Touchable'
             Identifier : 1
+            Label "escape!!"
             TouchableComponent{
                 TouchRadius : 30
                 OnTouch{
                     String : $
 local self = ...
-if self.onClick and not self.clicked then
-    self.onClick()
-    self.clicked = true
-end
-Program.Wait(self.doubleClickInterval or 0.03)
-if self.clicked then
-    if self.onDoubleClick then
-        self.onDoubleClick()
+if self.touches == 0 then
+    self.touches = 1
+    Program.Wait(2)
+    if self.touches >= 5 then
+        Log("escaping!!", "escape", "mason_stuff")
+        Mini.SetControlsHidden(false)
+        Game.SetCinematicMode(false, false)
+        Camera.ResetFocus()
+        M.busy = false
+        self.touches = 0
+    else
+        self.touches = 0
     end
+else
+    self.touches = self.touches + 1
 end
-self.clicked = false
 $end
                 }
             }
@@ -307,35 +349,16 @@ $end
         OnLoad{
             String : $
 local self = ...
+self.touches = 0
 while true do
-    Program.Wait(0.0001)
-    local p = self.parent
-    if p and self.offset then
-        self:setPosition(p:position() + self.offset)
-    end
+    Program.Wait(0.05)
+    local origin, width, height = EdgeTest.Test(EdgeTest.Depth()- 200)
+    self:setPosition(origin + Vector3.New(0, -(height -5)))
 end
 $end
         }
     }
     Scaling 1
-}
-
-Program{
-    String : $
-Touchable = Touchable or {}
-function Touchable.New(identifier, onClick, onDoubleClick, doubleClickInterval, parent, offset)
-    local obj = Scene.CreateObject("touchme", identifier, parent)
-    obj:setAlwaysActive(true)
-    obj.onClick = onClick
-    obj.onDoubleClick = onDoubleClick
-    obj.doubleClickInterval = doubleClickInterval
-    if parent then
-        obj.parent = parent
-        obj.offset = offset or Vector3.New(0,0,0)
-    end
-    return obj
-end
-$end
 }
 
 Template{

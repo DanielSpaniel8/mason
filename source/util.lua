@@ -143,6 +143,10 @@ function Util.EnsureFileExists(file, default_content)
     end
 end
 
+---simple Debug.Log interface
+---@param message string
+---@param title? string
+---@param file? string
 function Log(message, title, file)
     title = title or ""
     file = file or ""

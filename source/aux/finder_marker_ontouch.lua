@@ -6,5 +6,6 @@ if self.parent == nil then
         Game.ShowNotification("no parent: " .. self:identifier())
     end
 else
+    Log("marker triggered:" .. self.parent:identifier(), "finder", "finder_marker_ontouch")
     M.finder_target = self.parent:identifier()
 end

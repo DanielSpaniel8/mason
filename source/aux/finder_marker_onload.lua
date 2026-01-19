@@ -1,4 +1,5 @@
 local self = ...
+self:setHidden(true)
 while self.parent == nil do
     Program.Wait(0.02)
 end

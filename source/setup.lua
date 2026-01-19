@@ -1,8 +1,7 @@
 ---Mason: menu functions and mason scene state
 M = {}
 
-
-M.Debug = false
+M.Debug = true
 
 local hero = Scene.Find("hero")
 
@@ -44,4 +43,5 @@ C.rot_acw = "\27"
 C.scale_up = "\28"
 C.scale_down = "\29"
 
-Button.Debug = false
+Button.Debug = M.Debug
+-- EdgeTest.Debug = M.Debug

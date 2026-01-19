@@ -1,9 +1,8 @@
 # general
-- text for signs, npcs and overlay texts
 - add pin system
-show last five types in the main menu
 - make the font smaller for buttons
 make walking npcs stay close to where you placed them
+show last five types in the main menu
 add world screen with :
     all objects menu
     - [x] reload scene (keep hiro's position when reloading scene)
@@ -32,14 +31,17 @@ add sky_input controls for add
 add snipe button to the add screen to tap on the screen and move the object to where you tapped
 pause/freeze entities when mason is open
 find a better name than "entities"
-add an optional worklight to be able to see what you're doing
 add guides for introducing screens
-easter eggs
+- easter eggs (1 so far)
 make sure to finish the paused finder with setkeepactive
 add fuzzy finder for objects and maybe for other stuff
 - [x] use nt's db.lua for settings and such
 - [x] maybe make my own?
 - [x] inf health and mana cheats should persist across scenes
+- [x] text for signs, npcs and overlay texts
+- [x] emergency escape button (quintuple tap bottom left to escape mason if there's a freeze)
+- [x] add an optional worklight to be able to see what you're doing
+- [x] test on 32bit
 
 # objects to add
 - add the bosses
@@ -66,9 +68,9 @@ LNI clipboard for all objs
 M.Load should handle loading the world file and settings the world_name options
 
 # bugs
-- [x] black screen after getting knocked out by the first corruptor
 finder sometimes freezes the system
-finder currently doesn't allow selecting objects
 fix the thing where buttons appear breifly at 0-0 before being positioned, temp fix by setting them hidden until positioning time
+- [x] finder currently doesn't allow selecting objects
+- [x] black screen after getting knocked out by the first corruptor
 - [x] fix hall of trials bug: fixed by removing icecastle.scl from game_common, might cause issues with missing objects types
 - [x] deleting objects in finder sometimes doesn't work, and can cause a freeze

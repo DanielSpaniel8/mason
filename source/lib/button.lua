@@ -119,10 +119,9 @@ function Button.Menu(buttons, depth, opts)
         while not menu.complete do
             Program.Wait(0.01)
         end
-    end
-
-    while not menu.child_complete do
-        Program.Wait(0.01)
+        while not menu.child_complete do
+            Program.Wait(0.01)
+        end
     end
 
     return menu

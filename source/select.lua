@@ -110,15 +110,8 @@ function M.Select(category, list_num, num, pin)
         placeholder:setPosition(M.focus)
         placeholder:setScaling(0.75)
 
-        -- if Scene.Find("taptopin") == nil then
-        --     taptopin = Touchable.New("taptopin", select, add_pin_menu, 0.5, typeph)
-        -- end
-
         Button.Menu(buttons, M.focus:z() + 500)
         placeholder.mason_destroy = true
         placeholder:destroy()
-        -- while placeholder ~= nil do
-        --     Program.Wait(0.01)
-        -- end
     end
 end

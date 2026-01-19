@@ -11,7 +11,7 @@ function M.Finder()
     local zoom = 250 -- not sure what the Swordigo default zoom is
     local finder_speed = 80
 
-    Async(function()
+    Async(function() -- selected object flashing effect
         local time = 0
         while M.busy do
             Program.Wait(0.3)
@@ -241,8 +241,9 @@ function M.Finder()
         refresh_markers()
 
         local buttons
-        local opts = { hold = false, radius = 25 }
+        local opts = { hold = false, radius = 30 }
         if M.finder_target ~= nil then
+            Log("finder_target found", "finder")
             M.finder_last_target = M.finder_target
             local target = Scene.Find(M.finder_target)
             if target.mason then
@@ -401,7 +402,13 @@ function M.Finder()
         local menu = Button.Menu(buttons, M.focus:z(), opts)
         while M.finder_target == nil and not menu.complete do
             Program.Wait(0.05)
+            if M.finder_target == nil then
+                Log(">>nil", "finder")
+            else
+                Log(">>" .. tostring(M.finder_target), "finder")
+            end
         end
+        Log("finder_target:" .. tostring(M.finder_target))
         if M.finder_last_target ~= nil then
             Scene.Find(M.finder_last_target):setHidden(false)
         end

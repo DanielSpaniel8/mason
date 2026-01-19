@@ -22,24 +22,6 @@ db.state("resume_pos", false)
 db.state("inf_mana", false)
 db.state("immune", false)
 db.state("show_coords", false)
--- if db.world_name == nil then
---     db.world_name = ""
--- end
--- if db.state == nil then
---     db.state = {}
--- end
--- if db.state.resume_pos == nil then
---     db.state.resume_pos = false
--- end
--- if db.state.inf_mana == nil then
---     db.state.inf_mana = false
--- end
--- if db.state.immune == nil then
---     db.state.immune = false
--- end
--- if db.state.show_coords == nil then
---     db.state.show_coords = false
--- end
 Log("initialized db")
 
 if db.world_name == "" then
@@ -126,3 +108,11 @@ if Game._SetCinematicMode == nil then
     end
     Log("set up cine function")
 end
+
+Scene.CreateObject("escape", "escape")
+Log("generated escape object")
+
+Scene.CreateObject("worklight", "worklight")
+Log("generated worklight")
+
+Log("init complete, await hiro ontouch", "init", "init")

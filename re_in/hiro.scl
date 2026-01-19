@@ -1,11 +1,11 @@
-Name 'hiro'           # this version adds document symbols!
-Template{             # (that's the `hiro > hiro_controller` thing at the top)
+Name 'hiro'
+Template{
     Object{
-        Identifier 'hiro'  # an Object symbol is named after its Identifier
+        Identifier 'hiro'
         Component{
             ClassName 'CharController'
             Identifier 1
-            Label 'hiro_controller'  # a Component symbol is named after its Label
+            Label 'hiro_controller'
             CharControllerComponent{
                 DefaultAnimationControllerId 117
                 RightWeaponControllerId 3
