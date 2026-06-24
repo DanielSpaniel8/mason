@@ -1,6 +1,7 @@
-base "mason_base.apk"
+base "swkiwi.apk"
 out "mason_dev.apk"
 
+// frls disable all
 recode {
     "*"
 }
@@ -11,4 +12,4 @@ add {
     "paperwork" > "assets"
 }
 
-command_prefix "adb install"
+// command_prefix "adb install"

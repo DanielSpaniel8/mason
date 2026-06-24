@@ -1,6 +1,52 @@
 Log("start of init", "init", "init.lua")
 local hero = Scene.Find("hero")
 
+do
+    local b0 = 0x40
+    local b1 = 0x09
+    local b2 = 0x21
+    local b3 = 0xfb
+    local b4 = 0x54
+    local b5 = 0x44
+    local b6 = 0x2d
+    local b7 = 0x18
+    -- High 32 bits (contains sign, exponent, and upper 20 bits of mantissa)
+    local hi = b0 * 0x1000000 + b1 * 0x10000 + b2 * 0x100 + b3
+    -- Low 32 bits (remaining 32 bits of mantissa)
+    local lo = b4 * 0x1000000 + b5 * 0x10000 + b6 * 0x100 + b7
+
+    local sign = math.floor(hi / 0x80000000)
+    local exponent = math.floor(hi / 0x100000) % 0x800
+    local mant_hi = hi % 0x100000 -- upper 20 bits of mantissa
+    local mant_lo = lo -- lower 32 bits of mantissa
+
+    if exponent == 0x7FF then
+        if mant_hi ~= 0 or mant_lo ~= 0 then
+            return 0 / 0
+        else
+            return sign == 0 and math.huge or -math.huge
+        end
+    end
+
+    -- Combine mantissa halves: mant_hi * 2^32 + mant_lo
+    -- Done via ldexp to avoid precision loss
+    ---@diagnostic disable-next-line: deprecated
+    local mantissa = math.ldexp(mant_hi, 32) + mant_lo
+
+    local value
+    if exponent == 0 then
+        -- Subnormal
+        ---@diagnostic disable-next-line: deprecated
+        value = math.ldexp(mantissa, -1074)
+    else
+        -- Normal: implicit leading 1 bit (2^52 = 0x10000000000000)
+        ---@diagnostic disable-next-line: deprecated
+        value = math.ldexp(mantissa + math.ldexp(1, 52), exponent - 1075)
+    end
+
+    Game.ShowNotification(sign == 0 and value or -value)
+end
+
 fs.mkdir("/ExternalFiles/mason")
 Log("made mason dir")
 
@@ -9,14 +55,6 @@ Log("initialized options")
 db("world_name", "")
 db("state")
 db("pins")
-db.pins = {
-    "bush",
-    "pot",
-    "torch",
-    "tree",
-    "elf",
-    "selma",
-}
 Pin.Setup()
 db.state("resume_pos", false)
 db.state("inf_mana", false)

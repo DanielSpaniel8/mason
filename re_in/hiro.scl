@@ -627,6 +627,7 @@ $source[main.lua;]
 $source[select.lua;]
 $source[add.lua;]
 $source[finder.lua;]
+$source[finder_old.lua;]
 $source[cheats.lua;]
 $source[teleport.lua;]
 $end
@@ -955,3 +956,4 @@ ImportedLibrary 'mason_hero_displays'
 ImportedLibrary 'mason_collectibles'
 ImportedLibrary 'teleporter_stuff'
 ImportedLibrary 'button'
+ImportedLibrary 'sky_input'

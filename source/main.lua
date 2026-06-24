@@ -27,6 +27,7 @@ function M.Main()
         { "Settings", { 0.22, 0.25 }, Opts.Menu },
         { "Cheats", { 0.05, 0.25 }, M.Cheats },
         { "Teleport", { 0.05, 0.40 }, M.Teleport },
+        { "Old Finder", { 0.05, 0.55 }, M.FinderOld },
 
         { "World Options", { 0.15, 0.90 }, World.Options },
         { "World: " .. M.world_name, { 0.60, 0.90 } },

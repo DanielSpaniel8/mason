@@ -1,6 +1,35 @@
 ---library to show menus with clickable buttons
 Button = {}
 
+---@class Button.ButtonList
+---@field [integer] Button.Button
+
+---@class Button.Button table
+---@field [1]? string
+---@field [2]? Button.ButtonOffset
+---@field [3]? function
+---@field text? string
+---@field offset? Button.ButtonOffset
+---@field func? function
+---@field args? table
+---@field type? string
+---@field radius? number
+---@field closer? boolean
+---@field [integer]? any
+
+---@class Button.ButtonOffset
+---@field [1] number
+---@field [2] number
+
+---@class Button.ButtonOpts
+---@field type? string
+---@field persist? boolean
+---@field static? boolean
+---@field pos? Vector3
+---@field radius? number
+---@field hold? boolean
+---@field hold_for_child? boolean
+
 ---show debug notifications
 Button.Debug = false
 
@@ -8,12 +37,12 @@ Button.Debug = false
 Button.Type = "OverlayText"
 
 ---add a bunch of buttons
----@param buttons table a list of buttons which look like this:
+---@param buttons Button.ButtonList a list of buttons which look like this:
 ---    {"type", {x_pos, y_pos}, func, args...}
 ---    (func is optional)
 ---    (there can be any number of args, including 0)
 ---@param depth? number depth which the menu will display at
----@param opts? table options (persist, static, hold, pos)
+---@param opts? Button.ButtonOpts options (persist, static, hold, pos)
 ---@return SceneObject menu_object
 function Button.Menu(buttons, depth, opts)
     opts = opts or {}
@@ -26,7 +55,6 @@ function Button.Menu(buttons, depth, opts)
         opts.hold_for_child = false
     end
     opts.pos = opts.pos or Scene.Find("hero"):position()
-    opts.radius = opts.radius or 25
 
     if type(EdgeTest) == "nil" and Button.Debug then
         Game.ShowNotification("B.Menu: EdgeTest library not found")
@@ -83,7 +111,7 @@ function Button.Menu(buttons, depth, opts)
 
         ---@class SceneObject
         local button
-        local radius = opts.radius
+        local radius = opts.radius or 25
         if button_def.radius ~= nil then
             radius = button_def.radius
         end
@@ -127,10 +155,18 @@ function Button.Menu(buttons, depth, opts)
     return menu
 end
 
+---make a persistant button menu
+---@param buttons Button.ButtonList
+---@param depth number
+---@return SceneObject
 function Button.PMenu(buttons, depth)
     return Button.Menu(buttons, depth, { persist = true })
 end
 
+---find if value is in table
+---@param table table
+---@param value any
+---@return boolean
 function Button.FindInTable(table, value)
     for _, v in pairs(table) do
         if v == value then

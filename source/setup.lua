@@ -14,6 +14,7 @@ M.hidden_objs = {}
 M.count = 0
 M.focus = hero:position()
 M.last_placement = nil
+---@type table<number, SceneObject>
 M.objs = {}
 
 ---@type string
@@ -32,16 +33,16 @@ M.busy = false
 ---Characters: special characters used by mason for symbols
 C = {}
 
-C.left_arrow = "\20"
-C.right_arrow = "\21"
-C.down_arrow = "\22"
-C.up_arrow = "\23"
-C.backward_arrow = "\24"
-C.forward_arrow = "\25"
-C.rot_cw = "\26"
-C.rot_acw = "\27"
-C.scale_up = "\28"
-C.scale_down = "\29"
+C.left_arrow = "\020"
+C.right_arrow = "\021"
+C.down_arrow = "\022"
+C.up_arrow = "\023"
+C.backward_arrow = "\024"
+C.forward_arrow = "\025"
+C.rot_cw = "\026"
+C.rot_acw = "\027"
+C.scale_up = "\028"
+C.scale_down = "\029"
 
 Button.Debug = M.Debug
 -- EdgeTest.Debug = M.Debug

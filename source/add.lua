@@ -193,46 +193,46 @@ function M.Add(type, state, selection_state, last_menu)
         local buttons
         local step = 5 ^ step_exponent
 
-        if screen == 1 then
-            buttons = {
-                { C.up_arrow, { 0.86, 0.85 }, up },
-                { C.down_arrow, { 0.95, 0.85 }, down },
-                { C.left_arrow, { 0.86, 0.70 }, left },
-                { C.right_arrow, { 0.95, 0.70 }, right },
-                { C.forward_arrow, { 0.86, 0.55 }, forward },
-                { C.backward_arrow, { 0.95, 0.55 }, backward },
+        -- if screen == 1 then
+        --     buttons = {
+        --         { C.up_arrow, { 0.86, 0.85 }, up },
+        --         { C.down_arrow, { 0.95, 0.85 }, down },
+        --         { C.left_arrow, { 0.86, 0.70 }, left },
+        --         { C.right_arrow, { 0.95, 0.70 }, right },
+        --         { C.forward_arrow, { 0.86, 0.55 }, forward },
+        --         { C.backward_arrow, { 0.95, 0.55 }, backward },
 
-                { C.rot_acw, { 0.86, 0.30 }, anti_clockwise },
-                { C.rot_cw, { 0.95, 0.30 }, clockwise },
-                { C.scale_down, { 0.86, 0.15 }, smaller },
-                { C.scale_up, { 0.95, 0.15 }, bigger },
+        --         { C.rot_acw, { 0.86, 0.30 }, anti_clockwise },
+        --         { C.rot_cw, { 0.95, 0.30 }, clockwise },
+        --         { C.scale_down, { 0.86, 0.15 }, smaller },
+        --         { C.scale_up, { 0.95, 0.15 }, bigger },
 
-                { "+", { 0.45, 0.05 }, step_increase },
-                { "-", { 0.40, 0.05 }, step_decrease },
-                { "More", { 0.52, 0.05 }, more },
-                { "Place", { 0.02, 0.50 }, place },
-                { "Back", { 0.02, 0.77 }, back },
-                { "X", { 0.02, 0.90 }, exit },
+        --         { "+", { 0.45, 0.05 }, step_increase },
+        --         { "-", { 0.40, 0.05 }, step_decrease },
+        --         { "More", { 0.52, 0.05 }, more },
+        --         { "Place", { 0.02, 0.50 }, place },
+        --         { "Back", { 0.02, 0.77 }, back },
+        --         { "X", { 0.02, 0.90 }, exit },
 
-                { "Step: " .. step, { 0.25, 0.05 }, steprs },
-                { coords_string, { 0.10, 0.05 }, jump_last },
-                { rotscale_string, { 0.03, 0.05 }, reset },
-            }
-        elseif screen == 2 then
-            buttons = {
-                { tostring(collision_enabled), { 0.55, 0.20 } },
-                { tostring(physics_enabled), { 0.55, 0.35 } },
-                { tostring(always_active_enabled), { 0.55, 0.50 } },
-                { "Toggle Collisions", { 0.65, 0.20 }, collision_toggle },
-                { "Toggle Physics", { 0.65, 0.35 }, physics_toggle },
-                { "Toggle Always Active", { 0.65, 0.50 }, allways_active_toggle },
-                { "Back", { 0.02, 0.72 }, main },
-                { "X", { 0.02, 0.85 }, exit },
-            }
-            if placeholder.text ~= nil then
-                table.insert(buttons, { "Set Text", { 0.65, 0.65 }, set_text, hold_for_child = true })
-            end
-        end
+        --         { "Step: " .. step, { 0.25, 0.05 }, steprs },
+        --         { coords_string, { 0.10, 0.05 }, jump_last },
+        --         { rotscale_string, { 0.03, 0.05 }, reset },
+        --     }
+        -- elseif screen == 2 then
+        --     buttons = {
+        --         { tostring(collision_enabled), { 0.55, 0.20 } },
+        --         { tostring(physics_enabled), { 0.55, 0.35 } },
+        --         { tostring(always_active_enabled), { 0.55, 0.50 } },
+        --         { "Toggle Collisions", { 0.65, 0.20 }, collision_toggle },
+        --         { "Toggle Physics", { 0.65, 0.35 }, physics_toggle },
+        --         { "Toggle Always Active", { 0.65, 0.50 }, allways_active_toggle },
+        --         { "Back", { 0.02, 0.72 }, main },
+        --         { "X", { 0.02, 0.85 }, exit },
+        --     }
+        --     if placeholder.text ~= nil then
+        --         table.insert(buttons, { "Set Text", { 0.65, 0.65 }, set_text, hold_for_child = true })
+        --     end
+        -- end
 
         Program.Wait(0.01)
         placeholder:setPosition(M.focus)

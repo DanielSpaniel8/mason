@@ -11,17 +11,6 @@ function M.Select(category, list_num, num, pin)
     num = num or 1
     pin = pin or false
     local complete = false
-    local pin_pos = list_num
-
-    if pin then
-        category_list = {}
-        for _, cat in pairs(L.types) do
-            for _, l in pairs(cat) do
-                category_list[#category_list + 1] = l
-            end
-        end
-        list_num = 1
-    end
 
     local function next_list()
         if list_num < #category_list then
@@ -57,8 +46,7 @@ function M.Select(category, list_num, num, pin)
     local function select()
         complete = true
         if pin then
-            Pin.Set(pin_pos, list[num][1])
-            Pin.Menu()
+            Pin.Add(list[num][1])
         else
             M.Add(list[num][1], nil, { category = category, list = list_num, num = num })
         end
